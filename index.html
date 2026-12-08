@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motionairy – 3D-animerte filmer for bedrifter</title>
+<meta name="description" content="Motionairy lager skreddersydde 3D-animerte forklaringsfilmer og reklamefilmer for bedrifter, med figurer og uttrykk tilpasset merkevaren deres.">
+<meta name="theme-color" content="#DEF1FE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motionairy – 3D-animerte filmer for bedrifter">
+<meta property="og:description" content="Skreddersydde 3D-animerte forklaringsfilmer og reklamefilmer for bedrifter.">
+<meta property="og:image" content="./assets/img/link_preview.jpg">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Hopp til innholdet</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="Motionairy">
+      <img src="./assets/img/wordmark_navy.svg" alt="Motionairy" width="134" height="28">
+    </a>
+    <nav class="hdr__nav" id="nav" aria-label="Hovedmeny" data-i18n-aria="navLabel">
+      <a href="#films" data-i18n="navFilms">Filmer</a>
+      <a href="#services" data-i18n="navServices">Tjenester</a>
+      <a href="#formats" data-i18n="navFormats">Formater</a>
+      <a href="#process" data-i18n="navProcess">Prosess</a>
+      <a href="#contact" data-i18n="navContact">Kontakt</a>
+    </nav>
+    <div class="hdr__right">
+      <div class="lang" role="group" aria-label="Språk" data-i18n-aria="langLabel">
+        <button type="button" class="lang__b is-on" data-lang="no" aria-pressed="true">NO</button>
+        <button type="button" class="lang__b" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn--navy btn--sm hdr__cta" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Start et prosjekt</span></a>
+      <button type="button" class="hdr__menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Åpne menyen" data-i18n-aria="menuOpen">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hdr__scrub" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero__cloud hero__cloud--1" data-depth="-22" aria-hidden="true"><img src="./assets/img/cloud_l.webp" alt="" width="1000" height="506"></div>
+  <div class="hero__cloud hero__cloud--2" data-depth="16" aria-hidden="true"><img src="./assets/img/cloud_m.webp" alt="" width="760" height="512"></div>
+  <div class="hero__cloud hero__cloud--3" data-depth="34" aria-hidden="true"><img src="./assets/img/cloud_s.webp" alt="" width="520" height="336"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="label" data-i18n="heroLabel">3D-animerte filmer for bedrifter</p>
+      <h1 data-i18n="heroTitle">3D-animerte filmer som løfter budskapet.</h1>
+      <p class="lede" data-i18n="heroLede">Motionairy lager skreddersydde 3D-animerte forklaringsfilmer og reklamefilmer for bedrifter, med figurer og uttrykk tilpasset merkevaren deres.</p>
+      <div class="hero__cta">
+        <a class="btn btn--signal" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Start et prosjekt</span></a>
+        <a class="btn btn--ghost" href="#films"><span data-i18n="ctaSee">Se filmene</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="editor" id="editor">
+      <div class="editor__win">
+        <div class="screen" id="screen">
+          <div class="screen__safe" aria-hidden="true"></div>
+          <img class="sc sc--a" data-part="a" src="./assets/img/cloud_m.webp" alt="" width="760" height="512">
+          <img class="sc sc--c" data-part="c" src="./assets/img/cloud_s.webp" alt="" width="520" height="336">
+          <i class="sc sc--glow" data-part="glow" aria-hidden="true"></i>
+          <div class="sc__logo"><img class="sc" data-part="logo" src="./assets/img/logo3d.webp" alt="Motionairy-logoen i 3D" data-i18n-alt="wmAlt" width="1100" height="479" fetchpriority="high"></div>
+          <img class="sc sc--b" data-part="b" src="./assets/img/cloud_l.webp" alt="" width="1000" height="506">
+        </div>
+        <div class="tl">
+          <div class="tl__bar">
+            <button type="button" class="tl__play" id="tlPlay" aria-label="Sett animasjonen på pause" data-i18n-aria="tlPause">
+              <svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+              <svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </button>
+            <span class="tc" id="tc" aria-hidden="true">00:00:00</span>
+            <span class="tc tc--dim" aria-hidden="true">/ 00:06:00</span>
+            <span class="tl__hint" data-i18n="tlHint">Dra i tidslinjen</span>
+          </div>
+          <div class="tl__body">
+            <div class="tl__labels" aria-hidden="true"><span></span><span>Clouds</span><span>Logo</span><span>Glow</span></div>
+            <div class="tl__lanes" id="tlLanes" role="slider" tabindex="0" aria-label="Tidslinje for logoanimasjonen" data-i18n-aria="tlSlider" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="0 s">
+              <div class="tl__ruler" aria-hidden="true"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span></div>
+              <div class="tl__lane"><i class="clip" style="--s:3;--e:96"></i><b class="kf" style="--x:3"></b><b class="kf" style="--x:34"></b><b class="kf" style="--x:86"></b><b class="kf" style="--x:96"></b></div>
+              <div class="tl__lane"><i class="clip clip--hot" style="--s:14;--e:92"></i><b class="kf" style="--x:14"></b><b class="kf" style="--x:24"></b><b class="kf" style="--x:55"></b><b class="kf" style="--x:84"></b><b class="kf" style="--x:92"></b></div>
+              <div class="tl__lane"><i class="clip" style="--s:12;--e:42"></i><b class="kf" style="--x:12"></b><b class="kf" style="--x:22"></b><b class="kf" style="--x:42"></b></div>
+              <div class="tl__head" id="tlHead" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section class="sec sec--white" id="films">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="label"><span class="label__n">01</span><span data-i18n="pfLabel">Filmer</span></p>
+      <h2 data-i18n="pfTitle">Filmer vi har laget.</h2>
+      <p class="sec__lede" data-i18n="pfBody">Et utvalg forklaringsfilmer og reklamefilmer. Trykk på en film for å se den med lyd.</p>
+    </div>
+    <div class="pf" id="pf">
+      <article class="pf__card rv">
+        <button type="button" class="pf__media" data-src="./assets/video/student.mp4" data-poster="./assets/img/poster_student.webp" data-title="Student – Slik fungerer Student" data-start="20">
+          <img src="./assets/img/poster_student.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="pf__play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+          <span class="pf__dur" aria-hidden="true">1:24</span>
+          <span class="pf__bar" aria-hidden="true"></span>
+        </button>
+        <div class="pf__meta"><h3>Student – Slik fungerer Student</h3><p><span data-i18n="typeExplainer">Forklaringsfilm</span><span class="pf__sep" aria-hidden="true"></span><span>1:24</span></p></div>
+      </article>
+      <article class="pf__card rv" style="--d:.08s">
+        <button type="button" class="pf__media" data-src="./assets/video/nocase.mp4" data-poster="./assets/img/poster_nocase.webp" data-title="NoCase – Sommerforberedelse" data-start="8">
+          <img src="./assets/img/poster_nocase.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="pf__play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+          <span class="pf__dur" aria-hidden="true">1:12</span>
+          <span class="pf__bar" aria-hidden="true"></span>
+        </button>
+        <div class="pf__meta"><h3>NoCase – Sommerforberedelse</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>1:12</span></p></div>
+      </article>
+      <article class="pf__card rv">
+        <button type="button" class="pf__media" data-src="./assets/video/shipshine.mp4" data-poster="./assets/img/poster_shipshine.webp" data-title="Ship Shine – Beredskap for vinteren" data-start="6">
+          <img src="./assets/img/poster_shipshine.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="pf__play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+          <span class="pf__dur" aria-hidden="true">0:37</span>
+          <span class="pf__bar" aria-hidden="true"></span>
+        </button>
+        <div class="pf__meta"><h3>Ship Shine – Beredskap for vinteren</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>0:37</span></p></div>
+      </article>
+      <article class="pf__card rv" style="--d:.08s">
+        <button type="button" class="pf__media" data-src="./assets/video/nocasewinter.mp4" data-poster="./assets/img/poster_nocasewinter.webp" data-title="NoCase – Beredskap for vinteren" data-start="5">
+          <img src="./assets/img/poster_nocasewinter.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="pf__play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+          <span class="pf__dur" aria-hidden="true">0:31</span>
+          <span class="pf__bar" aria-hidden="true"></span>
+        </button>
+        <div class="pf__meta"><h3>NoCase – Beredskap for vinteren</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>0:31</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec--mist" id="services">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="label"><span class="label__n">02</span><span data-i18n="svcLabel">Tjenester</span></p>
+      <h2 data-i18n="svcTitle">Film som forklarer, selger og blir husket.</h2>
+    </div>
+
+    <div class="bento">
+      <article class="card card--dark card--wide rv" data-anim>
+        <div class="card__txt">
+          <h3 data-i18n="svc1Title">Reklamefilmer</h3>
+          <p data-i18n="svc1Body">Korte 3D-animerte reklamefilmer laget for å fange oppmerksomheten i feeden og på skjermene der kundene deres er.</p>
+        </div>
+        <div class="card__vis vis-feed" aria-hidden="true">
+          <div class="phone">
+            <div class="feed">
+              <div class="post"><i></i><i></i></div>
+              <div class="post"><i></i><i></i></div>
+              <div class="post post--ad"><img src="./assets/img/icon.webp" alt="" width="240" height="222" loading="lazy" decoding="async"></div>
+              <div class="post"><i></i><i></i></div>
+              <div class="post"><i></i><i></i></div>
+              <div class="post"><i></i><i></i></div>
+              <div class="post"><i></i><i></i></div>
+              <div class="post post--ad"><img src="./assets/img/icon.webp" alt="" width="240" height="222" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-anim>
+        <div class="card__vis vis-explain" aria-hidden="true">
+          <svg viewBox="0 0 320 170" class="ex">
+            <path class="ex__line" pathLength="100" d="M52 118 C 92 118, 92 52, 160 52 S 228 118, 268 118"/>
+            <g class="ex__n ex__n--1"><rect x="24" y="92" width="56" height="52" rx="14"/><rect class="ex__b" x="36" y="110" width="32" height="6" rx="3"/><rect class="ex__b" x="36" y="122" width="20" height="6" rx="3"/></g>
+            <g class="ex__n ex__n--2"><rect x="132" y="26" width="56" height="52" rx="14"/><rect class="ex__b" x="144" y="44" width="32" height="6" rx="3"/><rect class="ex__b" x="144" y="56" width="20" height="6" rx="3"/></g>
+            <g class="ex__n ex__n--3"><rect x="240" y="92" width="56" height="52" rx="14"/><rect class="ex__b" x="252" y="110" width="32" height="6" rx="3"/><rect class="ex__b" x="252" y="122" width="20" height="6" rx="3"/></g>
+            <circle class="ex__dot" r="7"/>
+          </svg>
+        </div>
+        <div class="card__txt">
+          <h3 data-i18n="svc2Title">Forklaringsfilmer</h3>
+          <p data-i18n="svc2Body">Gjør det kompliserte enkelt. En forklaringsfilm viser hva dere tilbyr og hvorfor det betyr noe, steg for steg.</p>
+        </div>
+      </article>
+
+      <article class="card rv" data-anim>
+        <div class="card__vis vis-brand" aria-hidden="true">
+          <div class="orbs"><i class="orb orb--s"></i><i class="orb orb--l"><b></b><b></b></i><i class="orb orb--m"></i></div>
+          <div class="vis-brand__sw"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="card__txt">
+          <h3 data-i18n="svc3Title">Figurer i deres uttrykk</h3>
+          <p data-i18n="svc3Body">Figurer, farger og miljø tilpasses merkevaren deres, så filmen ser ut som dere og ingen andre.</p>
+        </div>
+      </article>
+
+      <article class="card card--sky card--wide rv" data-anim>
+        <div class="card__txt">
+          <h3 data-i18n="svc4Title">Korte klipp til sosiale medier</h3>
+          <p data-i18n="svc4Body">Kortere versjoner og utsnitt av filmen, klare for Reels, Stories, TikTok og Shorts.</p>
+        </div>
+        <div class="card__vis vis-loop" aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="ring"><circle class="ring__bg" cx="100" cy="100" r="88"/><circle class="ring__fg" cx="100" cy="100" r="88" pathLength="100"/></svg>
+          <span class="vis-loop__play"><svg viewBox="0 0 24 24"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section class="sec sec--navy" id="formats">
+  <div class="wrap fmt">
+    <div class="fmt__copy">
+      <div class="sec__head rv">
+        <p class="label"><span class="label__n">03</span><span data-i18n="fmtLabel">Formater</span></p>
+        <h2 data-i18n="fmtTitle">Én film, tilpasset hver flate.</h2>
+        <p class="sec__lede" data-i18n="fmtBody">Det som fungerer i liggende format, fungerer ikke automatisk i stående. Motionairy tilpasser utsnitt og tempo til hvert format, så budskapet sitter uansett hvor filmen vises.</p>
+      </div>
+      <div class="fmt__tabs rv" role="tablist" aria-label="Format" id="fmtTabs">
+        <button type="button" role="tab" class="fmt__tab is-on" aria-selected="true" aria-controls="fmtStage" data-r="16:9" data-px="1920 × 1080"><span class="fmt__r">16:9</span><span class="fmt__n" data-i18n="fmt1Name">Liggende</span><span class="fmt__u" data-i18n="fmt1Use">Nettside, YouTube, presentasjoner</span></button>
+        <button type="button" role="tab" class="fmt__tab" aria-selected="false" aria-controls="fmtStage" tabindex="-1" data-r="1:1" data-px="1080 × 1080"><span class="fmt__r">1:1</span><span class="fmt__n" data-i18n="fmt2Name">Kvadrat</span><span class="fmt__u" data-i18n="fmt2Use">Innlegg i feeden</span></button>
+        <button type="button" role="tab" class="fmt__tab" aria-selected="false" aria-controls="fmtStage" tabindex="-1" data-r="4:5" data-px="1080 × 1350"><span class="fmt__r">4:5</span><span class="fmt__n" data-i18n="fmt3Name">Portrett</span><span class="fmt__u" data-i18n="fmt3Use">Feed på mobil</span></button>
+        <button type="button" role="tab" class="fmt__tab" aria-selected="false" aria-controls="fmtStage" tabindex="-1" data-r="9:16" data-px="1080 × 1920"><span class="fmt__r">9:16</span><span class="fmt__n" data-i18n="fmt4Name">Stående</span><span class="fmt__u" data-i18n="fmt4Use">Stories, Reels, TikTok, Shorts</span></button>
+      </div>
+    </div>
+    <div class="fmt__stage rv" id="fmtStage" role="tabpanel" aria-live="off">
+      <div class="fmt__frame" id="fmtFrame" data-r="16:9">
+        <img class="fmt__logo" src="./assets/img/logo3d.webp" alt="" width="1100" height="479" loading="lazy" decoding="async">
+        <div class="fmt__bars" aria-hidden="true"><i></i><i></i></div>
+        <div class="fmt__pill" aria-hidden="true"><b></b><i></i></div>
+      </div>
+      <p class="fmt__px" aria-hidden="true"><span id="fmtPx">1920 × 1080</span> px</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec sec--white sec--process" id="process">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="label"><span class="label__n">04</span><span data-i18n="prcLabel">Prosess</span></p>
+      <h2 data-i18n="prcTitle">Fra idé til ferdig film i fire steg.</h2>
+    </div>
+    <div class="prc" id="prc">
+      <div class="prc__rail" aria-hidden="true"><i class="prc__fill"></i><b class="prc__head"></b></div>
+      <ol class="prc__steps">
+        <li class="prc__step"><span class="prc__n">01</span><h3 data-i18n="prc1Title">Brief</h3><p data-i18n="prc1Body">Vi starter med målet: hvem skal se filmen, hvor skal den vises, og hva skal seeren gjøre etterpå?</p></li>
+        <li class="prc__step"><span class="prc__n">02</span><h3 data-i18n="prc2Title">Manus og storyboard</h3><p data-i18n="prc2Body">Budskapet blir til manus og skisser, slik at dere ser retningen før animasjonen starter.</p></li>
+        <li class="prc__step"><span class="prc__n">03</span><h3 data-i18n="prc3Title">Design og animasjon</h3><p data-i18n="prc3Body">Figurer og miljø bygges i merkevarens farger og uttrykk, og settes i bevegelse i 3D.</p></li>
+        <li class="prc__step"><span class="prc__n">04</span><h3 data-i18n="prc4Title">Levering</h3><p data-i18n="prc4Body">Dere får ferdige filer i formatene dere trenger, klare til publisering.</p></li>
+      </ol>
+    </div>
+    <p class="prc__note rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg><span data-i18n="prcNote">Filmene lages med KI-assisterte verktøy og regisseres av et menneske, fra første utkast til ferdig film.</span></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec--sky" id="contact">
+  <img class="ctc__cloud ctc__cloud--1" src="./assets/img/cloud_l.webp" alt="" width="1000" height="506" loading="lazy" decoding="async">
+  <img class="ctc__cloud ctc__cloud--2" src="./assets/img/cloud_s.webp" alt="" width="520" height="336" loading="lazy" decoding="async">
+  <div class="wrap ctc">
+    <div class="ctc__copy rv">
+      <p class="label"><span class="label__n">05</span><span data-i18n="ctcLabel">Kontakt</span></p>
+      <h2 data-i18n="ctcTitle">Har dere et budskap som fortjener å bli sett?</h2>
+      <p class="sec__lede" data-i18n="ctcBody">Fortell kort hva dere trenger, så tar Motionairy kontakt for en uforpliktende prat.</p>
+      <img class="ctc__logo" src="./assets/img/logo3d.webp" alt="" width="1100" height="479" loading="lazy" decoding="async">
+    </div>
+
+    <form class="form rv" id="form" novalidate>
+      <div class="form__row">
+        <div class="fld"><label for="f-name" data-i18n="fName">Navn</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
+        <div class="fld"><label for="f-company" data-i18n="fCompany">Bedrift</label><input id="f-company" name="company" type="text" autocomplete="organization" required><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
+      </div>
+      <div class="fld"><label for="f-email" data-i18n="fEmail">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="fld__err" data-i18n="errEmail">Skriv inn en gyldig e-postadresse.</p></div>
+      <fieldset class="chips">
+        <legend data-i18n="fNeed">Hva trenger dere?</legend>
+        <label class="chip"><input type="checkbox" name="need" value="Reklamefilm"><span data-i18n="typeAd">Reklamefilm</span></label>
+        <label class="chip"><input type="checkbox" name="need" value="Forklaringsfilm"><span data-i18n="typeExplainer">Forklaringsfilm</span></label>
+        <label class="chip"><input type="checkbox" name="need" value="Korte klipp"><span data-i18n="needClips">Korte klipp</span></label>
+        <label class="chip"><input type="checkbox" name="need" value="Usikker"><span data-i18n="needUnsure">Usikker ennå</span></label>
+      </fieldset>
+      <div class="fld"><label for="f-msg"><span data-i18n="fMsg">Om prosjektet</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form__foot">
+        <button class="btn btn--signal" type="submit"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="fSend">Send forespørsel</span></button>
+        <p class="form__note" data-i18n="fNote">Opplysningene brukes kun til å svare på henvendelsen.</p>
+      </div>
+      <p class="form__msg" id="formMsg" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <img src="./assets/img/wordmark_white.svg" alt="Motionairy" width="144" height="30" loading="lazy">
+      <p data-i18n="ftrLine">3D-animerte forklaringsfilmer og reklamefilmer for bedrifter.</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Bunnmeny" data-i18n-aria="ftrNavLabel">
+      <a href="#films" data-i18n="navFilms">Filmer</a>
+      <a href="#services" data-i18n="navServices">Tjenester</a>
+      <a href="#formats" data-i18n="navFormats">Formater</a>
+      <a href="#process" data-i18n="navProcess">Prosess</a>
+      <a href="#contact" data-i18n="navContact">Kontakt</a>
+    </nav>
+    <p class="ftr__copy">© 2026 Motionairy</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lbTitle">
+  <div class="lb__in">
+    <div class="lb__bar">
+      <h2 id="lbTitle"></h2>
+      <button type="button" class="lb__x" id="lbClose" aria-label="Lukk filmen" data-i18n-aria="lbClose"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <video id="lbVideo" controls playsinline preload="none"></video>
+  </div>
+</dialog>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
