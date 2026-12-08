@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./style.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -297,10 +297,11 @@
       </div>
     </div>
     <div class="fmt__stage rv" id="fmtStage" role="tabpanel" aria-live="off">
-      <div class="fmt__frame" id="fmtFrame" data-r="16:9">
-        <img class="fmt__logo" src="./assets/img/logo3d.webp" alt="" width="1100" height="479" loading="lazy" decoding="async">
-        <div class="fmt__bars" aria-hidden="true"><i></i><i></i></div>
-        <div class="fmt__pill" aria-hidden="true"><b></b><i></i></div>
+      <div class="fmt__frame" id="fmtFrame" data-r="16:9" role="img" aria-label="Bilder fra filmen om Julequizen på Festiviteten, vist i det valgte formatet" data-i18n-aria="fmtShots">
+        <img class="fmt__shot is-on" data-r="16:9" src="./assets/img/fmt_169.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <img class="fmt__shot" data-r="1:1" src="./assets/img/fmt_11.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+        <img class="fmt__shot" data-r="4:5" src="./assets/img/fmt_45.webp" alt="" width="864" height="1080" loading="lazy" decoding="async">
+        <img class="fmt__shot" data-r="9:16" src="./assets/img/fmt_916.webp" alt="" width="608" height="1080" loading="lazy" decoding="async">
       </div>
       <p class="fmt__px" aria-hidden="true"><span id="fmtPx">1920 × 1080</span> px</p>
     </div>
@@ -394,6 +395,6 @@
   </div>
 </dialog>
 
-<script src="./app.js?v=3" defer></script>
+<script src="./app.js?v=4" defer></script>
 </body>
 </html>

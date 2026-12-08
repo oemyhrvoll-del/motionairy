@@ -266,14 +266,9 @@ html.js [data-anim]:not(.is-live) *{animation-play-state:paused!important}
 .fmt__n{font-weight:600;font-size:1.125rem}
 .fmt__u{font-size:.9375rem;text-align:right}
 .fmt__stage{position:relative;height:clamp(360px,42vw,500px);display:grid;place-items:center;padding:28px 28px 52px;border-radius:28px;background-color:var(--navy-2);background-image:linear-gradient(rgba(222,241,254,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(222,241,254,.05) 1px,transparent 1px);background-size:36px 36px;background-position:center;box-shadow:inset 0 0 0 1px rgba(222,241,254,.1)}
-.fmt__frame{container-type:size;position:relative;width:100%;aspect-ratio:16/9;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqmin;border-radius:14px;overflow:hidden;background:radial-gradient(90% 90% at 50% 40%,#fff 0%,var(--mist) 50%,var(--light) 100%);box-shadow:0 30px 60px -30px rgba(2,6,18,.9);transition:width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1)}
-.fmt__logo{width:min(82cqw,125cqh);flex:none}
-.fmt__bars{display:grid;justify-items:center;gap:2.4cqmin;width:100%}
-.fmt__bars i{height:max(4px,2cqmin);border-radius:99px;background:rgba(13,27,62,.22);width:46cqmin}
-.fmt__bars i+i{width:30cqmin}
-.fmt__pill{display:flex;align-items:center;gap:3cqmin;height:max(18px,10.5cqmin);padding:0 4.5cqmin;border-radius:99px;background:var(--signal);margin-top:1.5cqmin}
-.fmt__pill b{width:max(5px,2.6cqmin);height:max(5px,2.6cqmin);border-radius:50%;background:#fff}
-.fmt__pill i{width:22cqmin;height:max(3px,1.9cqmin);border-radius:99px;background:rgba(255,255,255,.85)}
+.fmt__frame{container-type:size;position:relative;width:100%;aspect-ratio:16/9;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqmin;border-radius:14px;overflow:hidden;background:#060D22;box-shadow:0 30px 60px -30px rgba(2,6,18,.9);transition:width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1)}
+.fmt__shot{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.fmt__shot.is-on{opacity:1}
 .fmt__px{position:absolute;right:24px;bottom:18px;font-size:.8125rem;font-weight:500;letter-spacing:.08em;color:rgba(222,241,254,.7)}
 
 /* process */

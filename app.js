@@ -30,6 +30,7 @@
     pfPlay: 'Play the film', lbClose: 'Close the film',
     typeExplainer: 'Explainer film', typeAd: 'Commercial',
     typeCampaign: 'Campaign package',
+    fmtShots: 'Stills from the film about the Christmas quiz at Festiviteten, shown in the selected format',
     priLabel: 'Prices', priTitle: 'Fixed price. Finished film in days, not weeks.',
     priRec: 'We recommend', priVat: 'ex. VAT', priPick: 'Choose this',
     priPick1: 'Choose this: Commercial', priPick2: 'Choose this: Explainer film', priPick3: 'Choose this: Campaign package',
@@ -315,6 +316,7 @@
       cur = (i + tabs.length) % tabs.length;
       tabs.forEach(function (b, k) { var on = k === cur; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
       frame.dataset.r = tabs[cur].dataset.r; pxEl.textContent = tabs[cur].dataset.px;
+      $$('.fmt__shot', frame).forEach(function (im) { im.classList.toggle('is-on', im.dataset.r === tabs[cur].dataset.r); });
       fit(); if (focus) tabs[cur].focus();
     };
     var schedule = function () {
