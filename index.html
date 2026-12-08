@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -30,6 +30,7 @@
     </a>
     <nav class="hdr__nav" id="nav" aria-label="Hovedmeny" data-i18n-aria="navLabel">
       <a href="#films" data-i18n="navFilms">Filmer</a>
+      <a href="#prices" data-i18n="navPrices">Priser</a>
       <a href="#services" data-i18n="navServices">Tjenester</a>
       <a href="#formats" data-i18n="navFormats">Formater</a>
       <a href="#process" data-i18n="navProcess">Prosess</a>
@@ -154,11 +155,65 @@
   </div>
 </section>
 
+<!-- PRICES -->
+<section class="sec sec--prices" id="prices">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="label"><span class="label__n">02</span><span data-i18n="priLabel">Priser</span></p>
+      <h2 data-i18n="priTitle">Fast pris. Ferdig film på dager, ikke uker.</h2>
+    </div>
+    <ul class="pri">
+      <li class="pri__item rv" style="--d:0s">
+        <article class="pri__card">
+          <h3 data-i18n="typeAd">Reklamefilm</h3>
+          <p class="pri__price"><span data-i18n="pri1Price">14 500 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <ul class="pri__list">
+            <li data-i18n="pri1a">Opptil 30 sekunder.</li>
+            <li data-i18n="pri1b">Manus, figurer i deres uttrykk, musikk og tekst.</li>
+            <li data-i18n="pri1c">Ett format.</li>
+            <li data-i18n="pri1d">To endringsrunder.</li>
+            <li data-i18n="pri1e">Levert på 5 arbeidsdager.</li>
+          </ul>
+          <a class="btn btn--ghost" href="#contact" data-pick="Reklamefilm" aria-label="Velg denne: Reklamefilm" data-i18n-aria="priPick1"><span data-i18n="priPick">Velg denne</span></a>
+        </article>
+      </li>
+      <li class="pri__item rv" style="--d:.08s">
+        <article class="pri__card pri__card--rec">
+          <p class="pri__tag" data-i18n="priRec">Vi anbefaler</p>
+          <h3 data-i18n="typeExplainer">Forklaringsfilm</h3>
+          <p class="pri__price"><span data-i18n="pri2Price">26 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <ul class="pri__list">
+            <li data-i18n="pri2a">Opptil 60 sekunder.</li>
+            <li data-i18n="pri2b">Manus og storyboard, norsk fortellerstemme, musikk og undertekster.</li>
+            <li data-i18n="pri2c">To formater.</li>
+            <li data-i18n="pri2d">To endringsrunder.</li>
+            <li data-i18n="pri2e">Levert på 7 arbeidsdager.</li>
+          </ul>
+          <a class="btn btn--signal" href="#contact" data-pick="Forklaringsfilm" aria-label="Velg denne: Forklaringsfilm" data-i18n-aria="priPick2"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="priPick">Velg denne</span></a>
+        </article>
+      </li>
+      <li class="pri__item rv" style="--d:.16s">
+        <article class="pri__card">
+          <h3 data-i18n="typeCampaign">Kampanjepakke</h3>
+          <p class="pri__price"><span data-i18n="pri3Price">46 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <ul class="pri__list">
+            <li data-i18n="pri3a">Film på opptil 90 sekunder, en reklameversjon på 30 sekunder og tre korte klipp.</li>
+            <li data-i18n="pri3b">Alle fire formater.</li>
+            <li data-i18n="pri3c">Levert på 10 arbeidsdager.</li>
+          </ul>
+          <a class="btn btn--ghost" href="#contact" data-pick="Kampanjepakke" aria-label="Velg denne: Kampanjepakke" data-i18n-aria="priPick3"><span data-i18n="priPick">Velg denne</span></a>
+        </article>
+      </li>
+    </ul>
+    <p class="pri__note rv" data-i18n="priNote">Alle priser er eks. mva. Leveringstiden regnes fra godkjent manus.</p>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section class="sec sec--mist" id="services">
   <div class="wrap">
     <div class="sec__head rv">
-      <p class="label"><span class="label__n">02</span><span data-i18n="svcLabel">Tjenester</span></p>
+      <p class="label"><span class="label__n">03</span><span data-i18n="svcLabel">Tjenester</span></p>
       <h2 data-i18n="svcTitle">Film som forklarer, selger og blir husket.</h2>
     </div>
 
@@ -230,7 +285,7 @@
   <div class="wrap fmt">
     <div class="fmt__copy">
       <div class="sec__head rv">
-        <p class="label"><span class="label__n">03</span><span data-i18n="fmtLabel">Formater</span></p>
+        <p class="label"><span class="label__n">04</span><span data-i18n="fmtLabel">Formater</span></p>
         <h2 data-i18n="fmtTitle">Én film, tilpasset hver flate.</h2>
         <p class="sec__lede" data-i18n="fmtBody">Det som fungerer i liggende format, fungerer ikke automatisk i stående. Motionairy tilpasser utsnitt og tempo til hvert format, så budskapet sitter uansett hvor filmen vises.</p>
       </div>
@@ -256,7 +311,7 @@
 <section class="sec sec--white sec--process" id="process">
   <div class="wrap">
     <div class="sec__head rv">
-      <p class="label"><span class="label__n">04</span><span data-i18n="prcLabel">Prosess</span></p>
+      <p class="label"><span class="label__n">05</span><span data-i18n="prcLabel">Prosess</span></p>
       <h2 data-i18n="prcTitle">Fra idé til ferdig film i fire steg.</h2>
     </div>
     <div class="prc" id="prc">
@@ -278,7 +333,7 @@
   <img class="ctc__cloud ctc__cloud--2" src="./assets/img/cloud_s.webp" alt="" width="520" height="336" loading="lazy" decoding="async">
   <div class="wrap ctc">
     <div class="ctc__copy rv">
-      <p class="label"><span class="label__n">05</span><span data-i18n="ctcLabel">Kontakt</span></p>
+      <p class="label"><span class="label__n">06</span><span data-i18n="ctcLabel">Kontakt</span></p>
       <h2 data-i18n="ctcTitle">Har dere et budskap som fortjener å bli sett?</h2>
       <p class="sec__lede" data-i18n="ctcBody">Fortell kort hva dere trenger, så tar Motionairy kontakt for en uforpliktende prat.</p>
       <img class="ctc__logo" src="./assets/img/logo3d.webp" alt="" width="1100" height="479" loading="lazy" decoding="async">
@@ -294,6 +349,7 @@
         <legend data-i18n="fNeed">Hva trenger dere?</legend>
         <label class="chip"><input type="checkbox" name="need" value="Reklamefilm"><span data-i18n="typeAd">Reklamefilm</span></label>
         <label class="chip"><input type="checkbox" name="need" value="Forklaringsfilm"><span data-i18n="typeExplainer">Forklaringsfilm</span></label>
+        <label class="chip"><input type="checkbox" name="need" value="Kampanjepakke"><span data-i18n="typeCampaign">Kampanjepakke</span></label>
         <label class="chip"><input type="checkbox" name="need" value="Korte klipp"><span data-i18n="needClips">Korte klipp</span></label>
         <label class="chip"><input type="checkbox" name="need" value="Usikker"><span data-i18n="needUnsure">Usikker ennå</span></label>
       </fieldset>
@@ -318,6 +374,7 @@
     </div>
     <nav class="ftr__nav" aria-label="Bunnmeny" data-i18n-aria="ftrNavLabel">
       <a href="#films" data-i18n="navFilms">Filmer</a>
+      <a href="#prices" data-i18n="navPrices">Priser</a>
       <a href="#services" data-i18n="navServices">Tjenester</a>
       <a href="#formats" data-i18n="navFormats">Formater</a>
       <a href="#process" data-i18n="navProcess">Prosess</a>
@@ -337,6 +394,6 @@
   </div>
 </dialog>
 
-<script src="./app.js" defer></script>
+<script src="./app.js?v=3" defer></script>
 </body>
 </html>

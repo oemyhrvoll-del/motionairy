@@ -18,7 +18,7 @@
   var EN = {
     skip: 'Skip to content', navLabel: 'Main menu', langLabel: 'Language', ftrNavLabel: 'Footer menu',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
-    navFilms: 'Films', navServices: 'Services', navFormats: 'Formats', navProcess: 'Process', navContact: 'Contact',
+    navFilms: 'Films', navPrices: 'Prices', navServices: 'Services', navFormats: 'Formats', navProcess: 'Process', navContact: 'Contact',
     ctaStart: 'Start a project', ctaSee: 'See the films',
     heroLabel: '3D animated films for companies',
     heroTitle: '3D animated films that lift your message.',
@@ -29,6 +29,15 @@
     pfBody: 'A selection of explainer films and commercials. Select a film to watch it with sound. The films are in Norwegian.',
     pfPlay: 'Play the film', lbClose: 'Close the film',
     typeExplainer: 'Explainer film', typeAd: 'Commercial',
+    typeCampaign: 'Campaign package',
+    priLabel: 'Prices', priTitle: 'Fixed price. Finished film in days, not weeks.',
+    priRec: 'We recommend', priVat: 'ex. VAT', priPick: 'Choose this',
+    priPick1: 'Choose this: Commercial', priPick2: 'Choose this: Explainer film', priPick3: 'Choose this: Campaign package',
+    pri1Price: 'NOK\u00a014,500', pri2Price: 'NOK\u00a026,800', pri3Price: 'NOK\u00a046,800',
+    pri1a: 'Up to 30 seconds.', pri1b: 'Script, characters in your style, music and text.', pri1c: 'One format.', pri1d: 'Two rounds of changes.', pri1e: 'Delivered in 5 working days.',
+    pri2a: 'Up to 60 seconds.', pri2b: 'Script and storyboard, Norwegian voice-over, music and subtitles.', pri2c: 'Two formats.', pri2d: 'Two rounds of changes.', pri2e: 'Delivered in 7 working days.',
+    pri3a: 'A film of up to 90 seconds, a 30-second commercial version and three short clips.', pri3b: 'All four formats.', pri3c: 'Delivered in 10 working days.',
+    priNote: 'All prices are ex. VAT. Delivery time counts from the approved script.',
     svcLabel: 'Services', svcTitle: 'Films that explain, sell and stay in mind.',
     svc1Title: 'Commercials', svc1Body: 'Short 3D animated commercials made to catch attention in the feed and on the screens where your customers are.',
     svc2Title: 'Explainer films', svc2Body: 'Make the complicated simple. An explainer film shows what you offer and why it matters, step by step.',
@@ -326,6 +335,14 @@
 
   /* ---------- enquiry form ---------- */
   var form = $('#form'), msg = $('#formMsg');
+  /* price cards: "Velg denne" pre-selects that package in the form */
+  var packs = ['Reklamefilm', 'Forklaringsfilm', 'Kampanjepakke'];
+  $$('[data-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!form) return;
+      $$('input[name="need"]', form).forEach(function (c) { if (packs.indexOf(c.value) > -1) c.checked = c.value === b.dataset.pick; });
+    });
+  });
   function showMsg(key) { lastMsgKey = key; msg.hidden = false; msg.textContent = t(key); }
   if (form) {
     var check = function (inp) { var ok = inp.checkValidity(); inp.closest('.fld').classList.toggle('is-bad', !ok); inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; };
