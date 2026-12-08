@@ -71,16 +71,13 @@
     <div class="editor" id="editor">
       <div class="editor__win">
         <div class="screen" id="screen">
-          <div class="screen__safe" aria-hidden="true"></div>
-          <img class="sc sc--a" data-part="a" src="./assets/img/cloud_m.webp" alt="" width="760" height="512">
-          <img class="sc sc--c" data-part="c" src="./assets/img/cloud_s.webp" alt="" width="520" height="336">
-          <i class="sc sc--glow" data-part="glow" aria-hidden="true"></i>
-          <div class="sc__logo"><img class="sc" data-part="logo" src="./assets/img/logo3d.webp" alt="Motionairy-logoen i 3D" data-i18n-alt="wmAlt" width="1100" height="479" fetchpriority="high"></div>
-          <img class="sc sc--b" data-part="b" src="./assets/img/cloud_l.webp" alt="" width="1000" height="506">
+          <video class="screen__vid" id="heroVid" muted loop playsinline preload="auto" poster="./assets/img/hero_clip.webp" width="960" height="540" aria-label="Utdrag fra filmen vi laget for Student" data-i18n-aria="heroVidLabel">
+            <source src="./assets/video/hero_clip.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="tl">
           <div class="tl__bar">
-            <button type="button" class="tl__play" id="tlPlay" aria-label="Sett animasjonen på pause" data-i18n-aria="tlPause">
+            <button type="button" class="tl__play" id="tlPlay" aria-label="Sett klippet på pause" data-i18n-aria="tlPause">
               <svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
               <svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
             </button>
@@ -89,8 +86,8 @@
             <span class="tl__hint" data-i18n="tlHint">Dra i tidslinjen</span>
           </div>
           <div class="tl__body">
-            <div class="tl__labels" aria-hidden="true"><span></span><span>Clouds</span><span>Logo</span><span>Glow</span></div>
-            <div class="tl__lanes" id="tlLanes" role="slider" tabindex="0" aria-label="Tidslinje for logoanimasjonen" data-i18n-aria="tlSlider" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="0 s">
+            <div class="tl__labels" aria-hidden="true"><span></span><span>Scene</span><span>Motion</span><span>Light</span></div>
+            <div class="tl__lanes" id="tlLanes" role="slider" tabindex="0" aria-label="Tidslinje for filmklippet" data-i18n-aria="tlSlider" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="0 s">
               <div class="tl__ruler" aria-hidden="true"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span></div>
               <div class="tl__lane"><i class="clip" style="--s:3;--e:96"></i><b class="kf" style="--x:3"></b><b class="kf" style="--x:34"></b><b class="kf" style="--x:86"></b><b class="kf" style="--x:96"></b></div>
               <div class="tl__lane"><i class="clip clip--hot" style="--s:14;--e:92"></i><b class="kf" style="--x:14"></b><b class="kf" style="--x:24"></b><b class="kf" style="--x:55"></b><b class="kf" style="--x:84"></b><b class="kf" style="--x:92"></b></div>

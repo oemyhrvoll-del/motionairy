@@ -23,8 +23,8 @@
     heroLabel: '3D animated films for companies',
     heroTitle: '3D animated films that lift your message.',
     heroLede: 'Motionairy makes tailor-made 3D animated explainer films and commercials for companies, with characters and a look shaped to your brand.',
-    wmAlt: 'The Motionairy logo in 3D', tlPause: 'Pause the animation', tlPlay: 'Play the animation',
-    tlHint: 'Drag the timeline', tlSlider: 'Timeline for the logo animation',
+    wmAlt: 'The Motionairy logo in 3D', tlPause: 'Pause the clip', tlPlay: 'Play the clip', heroVidLabel: 'Excerpt from the film we made for Student',
+    tlHint: 'Drag the timeline', tlSlider: 'Timeline for the film clip',
     pfLabel: 'Films', pfTitle: 'Films we have made.',
     pfBody: 'A selection of explainer films and commercials. Select a film to watch it with sound. The films are in Norwegian.',
     pfPlay: 'Play the film', lbClose: 'Close the film',
@@ -63,7 +63,7 @@
     desc: 'Motionairy makes tailor-made 3D animated explainer films and commercials for companies, with characters and a look shaped to your brand.'
   };
   var NO = {
-    tlPause: 'Sett animasjonen p\u00e5 pause', tlPlay: 'Spill av animasjonen',
+    tlPause: 'Sett klippet p\u00e5 pause', tlPlay: 'Spill av klippet',
     menuOpen: '\u00c5pne menyen', menuClose: 'Lukk menyen',
     pfPlay: 'Spill av filmen',
     msgSent: 'Takk. Foresp\u00f8rselen er sendt.',
@@ -112,9 +112,9 @@
     doc.addEventListener('click', function (ev) { if (hdr.classList.contains('is-open') && !hdr.contains(ev.target)) setMenu(false); });
   }
 
-  /* ---------- hero: logo animation driven by a real timeline ---------- */
-  var D = 6000, FPS = 25;
-  var anims = [], playing = !reduced, heroVisible = true, scrubbing = false;
+  /* ---------- hero: film clip driven by the timeline ---------- */
+  var D = 6000, FPS = 24;
+  var vid = $('#heroVid'), playing = !reduced, heroVisible = true, scrubbing = false;
   var playBtn = $('#tlPlay'), lanes = $('#tlLanes'), tcEl = $('#tc');
 
   function syncPlayLabel() {
@@ -122,71 +122,19 @@
     playBtn.classList.toggle('is-paused', !playing);
     playBtn.setAttribute('aria-label', t(playing ? 'tlPause' : 'tlPlay'));
   }
-
-  function buildAnims() {
-    var p = {};
-    $$('.sc[data-part]').forEach(function (el) { p[el.dataset.part] = el; });
-    if (!p.logo || !p.logo.animate) return false;
-    var opt = { duration: D, iterations: Infinity, fill: 'both' };
-    var add = function (el, kf) { anims.push(el.animate(kf, opt)); };
-    add(p.logo, [
-      { offset: 0, transform: 'translateY(18%) scale(.5)', opacity: 0 },
-      { offset: 0.14, transform: 'translateY(18%) scale(.5)', opacity: 0, easing: 'cubic-bezier(.2,.9,.3,1)' },
-      { offset: 0.21, transform: 'translateY(0%) scale(1.07)', opacity: 1, easing: 'ease-in-out' },
-      { offset: 0.25, transform: 'translateY(0%) scale(.98)', opacity: 1, easing: 'ease-in-out' },
-      { offset: 0.28, transform: 'translateY(0%) scale(1)', opacity: 1, easing: 'ease-in-out' },
-      { offset: 0.55, transform: 'translateY(-4.5%) scale(1)', opacity: 1, easing: 'ease-in-out' },
-      { offset: 0.84, transform: 'translateY(0%) scale(1)', opacity: 1, easing: 'ease-in' },
-      { offset: 0.87, transform: 'translateY(1%) scale(1.04)', opacity: 1, easing: 'cubic-bezier(.6,0,.9,.4)' },
-      { offset: 0.92, transform: 'translateY(-14%) scale(.6)', opacity: 0 },
-      { offset: 1, transform: 'translateY(-14%) scale(.6)', opacity: 0 }
-    ]);
-    add(p.a, [
-      { offset: 0, transform: 'translateX(-70%)', opacity: 0 },
-      { offset: 0.03, transform: 'translateX(-70%)', opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
-      { offset: 0.34, transform: 'translateX(0%)', opacity: 1, easing: 'linear' },
-      { offset: 0.86, transform: 'translateX(14%)', opacity: 1, easing: 'ease-in' },
-      { offset: 0.96, transform: 'translateX(34%)', opacity: 0 },
-      { offset: 1, transform: 'translateX(34%)', opacity: 0 }
-    ]);
-    add(p.b, [
-      { offset: 0, transform: 'translateX(60%)', opacity: 0 },
-      { offset: 0.03, transform: 'translateX(60%)', opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
-      { offset: 0.34, transform: 'translateX(0%)', opacity: 1, easing: 'linear' },
-      { offset: 0.86, transform: 'translateX(-9%)', opacity: 1, easing: 'ease-in' },
-      { offset: 0.96, transform: 'translateX(-24%)', opacity: 0 },
-      { offset: 1, transform: 'translateX(-24%)', opacity: 0 }
-    ]);
-    add(p.c, [
-      { offset: 0, transform: 'translateX(60%)', opacity: 0 },
-      { offset: 0.08, transform: 'translateX(60%)', opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
-      { offset: 0.4, transform: 'translateX(0%)', opacity: 1, easing: 'linear' },
-      { offset: 0.86, transform: 'translateX(-22%)', opacity: 1, easing: 'ease-in' },
-      { offset: 0.96, transform: 'translateX(-40%)', opacity: 0 },
-      { offset: 1, transform: 'translateX(-40%)', opacity: 0 }
-    ]);
-    add(p.glow, [
-      { offset: 0, transform: 'scale(.4)', opacity: 0 },
-      { offset: 0.12, transform: 'scale(.4)', opacity: 0, easing: 'cubic-bezier(.2,.9,.3,1)' },
-      { offset: 0.22, transform: 'scale(1.18)', opacity: 1, easing: 'ease-in-out' },
-      { offset: 0.42, transform: 'scale(1)', opacity: 0.6 },
-      { offset: 0.84, transform: 'scale(1)', opacity: 0.6, easing: 'ease-in' },
-      { offset: 0.92, transform: 'scale(.6)', opacity: 0 },
-      { offset: 1, transform: 'scale(.6)', opacity: 0 }
-    ]);
-    return true;
-  }
-
-  function now() { var c = anims[0].currentTime; c = typeof c === 'number' ? c : 0; return ((c % D) + D) % D; }
-  function seek(ms) { ms = clamp(ms, 0, D - 1); anims.forEach(function (a) { a.currentTime = ms; }); draw(true); }
+  function now() { return clamp((vid.currentTime || 0) * 1000, 0, D); }
+  function seek(ms) { ms = clamp(ms, 0, D - 40); try { vid.currentTime = ms / 1000; } catch (e) {} draw(true, ms); }
   function applyState() {
     var run = playing && heroVisible && !scrubbing;
-    anims.forEach(function (a) { run ? a.play() : a.pause(); });
-    if (run) tick();
+    if (run) {
+      var pr = vid.play();
+      if (pr && pr.catch) pr.catch(function () { playing = false; syncPlayLabel(); });
+      tick();
+    } else { vid.pause(); }
   }
   var lastTc = '', raf = 0;
-  function draw(force) {
-    var ms = now(), f = ms / D;
+  function draw(force, at) {
+    var ms = typeof at === 'number' ? at : now(), f = ms / D;
     lanes.style.setProperty('--t', f.toFixed(4));
     var totalF = Math.floor(ms / 1000 * FPS), ss = Math.floor(totalF / FPS), ff = totalF % FPS;
     var s = '00:' + (ss < 10 ? '0' : '') + ss + ':' + (ff < 10 ? '0' : '') + ff;
@@ -202,8 +150,9 @@
     (function loop() { draw(); if (playing && heroVisible && !scrubbing) raf = requestAnimationFrame(loop); })();
   }
 
-  if (lanes && buildAnims()) {
-    if (reduced) { anims.forEach(function (a) { a.pause(); }); seek(0.6 * D); }
+  if (lanes && vid) {
+    vid.muted = true;
+    vid.addEventListener('loadedmetadata', function () { if (isFinite(vid.duration) && vid.duration > 1) D = Math.round(vid.duration * 1000); draw(true); });
     syncPlayLabel(); applyState(); draw(true);
 
     playBtn.addEventListener('click', function () { playing = !playing; syncPlayLabel(); applyState(); });
@@ -223,7 +172,7 @@
     lanes.addEventListener('keydown', function (ev) {
       var step = ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 100 : ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? -100 : 0;
       if (ev.key === 'Home') { ev.preventDefault(); playing = false; syncPlayLabel(); applyState(); seek(0); return; }
-      if (ev.key === 'End') { ev.preventDefault(); playing = false; syncPlayLabel(); applyState(); seek(D - 1); return; }
+      if (ev.key === 'End') { ev.preventDefault(); playing = false; syncPlayLabel(); applyState(); seek(D); return; }
       if (!step) return;
       ev.preventDefault(); playing = false; syncPlayLabel(); applyState(); seek(now() + step);
     });
