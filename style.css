@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pf__media.is-prev video{opacity:1}
 .pf__media.is-prev::after{opacity:.55}
 .pf__media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(13,27,62,0) 58%,rgba(13,27,62,.5) 100%);pointer-events:none;transition:opacity .4s}
-.pf__play{position:absolute;z-index:3;left:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background-color .25s,transform .45s var(--ease)}
+.pf__play{position:absolute;z-index:3;left:16px;top:16px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background-color .25s,transform .45s var(--ease)}
 .pf__play svg{width:22px;height:22px;fill:var(--navy);margin-left:2px;transition:fill .25s}
 .pf__media:hover .pf__play{background:var(--signal);transform:scale(1.08)}
 .pf__media:hover .pf__play svg{fill:#fff}
@@ -366,7 +366,7 @@ html.js .rv.is-in{opacity:1}
   .ftr__in{grid-template-columns:1fr}
   .hero__cta .btn{flex:1 1 auto}
   .pf__media{border-radius:20px}
-  .pf__play{width:52px;height:52px;left:14px;bottom:14px}
+  .pf__play{width:52px;height:52px;left:12px;top:12px}
   .pf__dur{right:12px;top:12px}
   .hero__cloud--2,.hero__cloud--3{display:none}
   .ctc__cloud--2{right:-24px;top:26px}

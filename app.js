@@ -5,7 +5,7 @@
   /* Where enquiries go. Set ONE of these before launch.
      formEndpoint: a form service URL that accepts a JSON POST (for example Formspree).
      contactEmail: an address; the form then opens the visitor's e-mail program instead. */
-  var CONFIG = { formEndpoint: '', contactEmail: '' };
+  var CONFIG = { formEndpoint: '', contactEmail: 'hei@motionairy.no' };
 
   var doc = document, root = doc.documentElement;
   var $ = function (s, c) { return (c || doc).querySelector(s); };
