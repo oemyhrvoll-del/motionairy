@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=9">
+<link rel="stylesheet" href="./style.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -60,11 +60,11 @@
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="label" data-i18n="heroLabel">3D-animerte filmer for bedrifter</p>
-      <h1 data-i18n="heroTitle">3D-animerte filmer som løfter budskapet.</h1>
+      <h1><span data-i18n="heroTitle">3D-animert film til fast pris.</span> <span class="hero__sub" data-i18n="heroTitle2">Levert på 5 til 10 arbeidsdager.</span></h1>
       <p class="lede" data-i18n="heroLede">Motionairy lager skreddersydde 3D-animerte forklaringsfilmer og reklamefilmer for bedrifter, med figurer og uttrykk tilpasset merkevaren deres.</p>
       <div class="hero__cta">
         <a class="btn btn--signal" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Bestill film</span></a>
-        <a class="btn btn--ghost" href="#films"><span data-i18n="ctaSee">Se filmene</span>
+        <a class="btn btn--ghost" href="#prices"><span data-i18n="ctaPrices">Se priser</span>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
       </div>
     </div>
@@ -119,7 +119,7 @@
           <span class="pf__dur" aria-hidden="true">1:24</span>
           <span class="pf__bar" aria-hidden="true"></span>
         </button>
-        <div class="pf__meta"><h3>Student – Slik fungerer Student</h3><p><span data-i18n="typeExplainer">Forklaringsfilm</span><span class="pf__sep" aria-hidden="true"></span><span>1:24</span></p></div>
+        <div class="pf__meta"><h3>Student – Slik fungerer Student</h3><p><span data-i18n="typeExplainer">Forklaringsfilm</span><span class="pf__sep" aria-hidden="true"></span><span>1:24</span></p><a class="pf__from" href="#prices"><span data-i18n="pfFrom">En film i denne stilen: fra</span> <b data-price="Forklaringsfilm"></b> <span data-i18n="priVat">eks. mva.</span></a></div>
       </article>
       <article class="pf__card rv" style="--d:.08s">
         <button type="button" class="pf__media" data-src="./assets/video/nocase.mp4" data-poster="./assets/img/poster_nocase.webp" data-title="NoCase – Sommerforberedelse" data-start="8">
@@ -129,7 +129,7 @@
           <span class="pf__dur" aria-hidden="true">1:12</span>
           <span class="pf__bar" aria-hidden="true"></span>
         </button>
-        <div class="pf__meta"><h3>NoCase – Sommerforberedelse</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>1:12</span></p></div>
+        <div class="pf__meta"><h3>NoCase – Sommerforberedelse</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>1:12</span></p><a class="pf__from" href="#prices"><span data-i18n="pfFrom">En film i denne stilen: fra</span> <b data-price="Forklaringsfilm"></b> <span data-i18n="priVat">eks. mva.</span></a></div>
       </article>
       <article class="pf__card rv">
         <button type="button" class="pf__media" data-src="./assets/video/shipshine.mp4" data-poster="./assets/img/poster_shipshine.webp" data-title="Ship Shine – Beredskap for vinteren" data-start="6">
@@ -139,7 +139,7 @@
           <span class="pf__dur" aria-hidden="true">0:37</span>
           <span class="pf__bar" aria-hidden="true"></span>
         </button>
-        <div class="pf__meta"><h3>Ship Shine – Beredskap for vinteren</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>0:37</span></p></div>
+        <div class="pf__meta"><h3>Ship Shine – Beredskap for vinteren</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>0:37</span></p><a class="pf__from" href="#prices"><span data-i18n="pfFrom">En film i denne stilen: fra</span> <b data-price="Reklamefilm"></b> <span data-i18n="priVat">eks. mva.</span></a></div>
       </article>
       <article class="pf__card rv" style="--d:.08s">
         <button type="button" class="pf__media" data-src="./assets/video/nocasewinter.mp4" data-poster="./assets/img/poster_nocasewinter.webp" data-title="NoCase – Beredskap for vinteren" data-start="5">
@@ -149,7 +149,7 @@
           <span class="pf__dur" aria-hidden="true">0:31</span>
           <span class="pf__bar" aria-hidden="true"></span>
         </button>
-        <div class="pf__meta"><h3>NoCase – Beredskap for vinteren</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>0:31</span></p></div>
+        <div class="pf__meta"><h3>NoCase – Beredskap for vinteren</h3><p><span data-i18n="typeAd">Reklamefilm</span><span class="pf__sep" aria-hidden="true"></span><span>0:31</span></p><a class="pf__from" href="#prices"><span data-i18n="pfFrom">En film i denne stilen: fra</span> <b data-price="Reklamefilm"></b> <span data-i18n="priVat">eks. mva.</span></a></div>
       </article>
     </div>
   </div>
@@ -206,6 +206,35 @@
         </article>
       </li>
     </ul>
+    <ul class="pri__terms rv">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="priT1">Halvparten faktureres ved oppstart, resten når filmen er godkjent.</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="priT2">To endringsrunder er inkludert.</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="priT3">Leveringsdato avtales skriftlig.</span></li>
+    </ul>
+    <details class="acc pri__add rv">
+      <summary><span class="acc__q"><span data-i18n="addTitle">Tillegg</span><small data-i18n="addHint">Ekstra lengde, flere formater, språk og ekspress</small></span><svg class="ico acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="acc__a">
+        <ul class="add">
+          <li><span data-i18n="add1">Ekstra lengde, per påbegynte 10 sekunder</span><b data-amt="3500">3 500 kr</b></li>
+          <li><span data-i18n="add2">Ett ekstra format</span><b data-amt="1900">1 900 kr</b></li>
+          <li><span data-i18n="add3">Alle fire formater (16:9, 1:1, 4:5 og 9:16)</span><b data-amt="3900">3 900 kr</b></li>
+          <li><span data-i18n="add4">Tre korte klipp klippet fra filmen</span><b data-amt="3900">3 900 kr</b></li>
+          <li><span data-i18n="add5">Ekstra språkversjon med ny stemme og tekst</span><b data-amt="2900">2 900 kr</b></li>
+          <li><span data-i18n="add6">Norsk fortellerstemme på en Reklamefilm</span><b data-amt="1900">1 900 kr</b></li>
+          <li><span data-i18n="add7">Ekstra endringsrunde</span><b data-amt="1900">1 900 kr</b></li>
+          <li><span data-i18n="add8">Egen maskot eller figur laget for gjenbruk</span><b data-amt="4900">4 900 kr</b></li>
+          <li><span data-i18n="add9">Ekspress: halv leveringstid, når vi har kapasitet</span><b data-i18n="add9v">+25 %, minst 2 900 kr</b></li>
+        </ul>
+        <p class="add__note" data-i18n="addNote">Tilleggene er oppgitt eks. mva. og kommer i tillegg til pakkeprisen.</p>
+      </div>
+    </details>
+    <div class="smp rv">
+      <div class="smp__txt">
+        <h3 data-i18n="smpTitle">Usikker? Få en gratis prøvescene.</h3>
+        <p data-i18n="smpBody">Vi lager en prøvescene på 6 til 8 sekunder med deres produkt, så dere ser stilen før dere bestemmer dere. Tilbudet gjelder bedrifter.</p>
+      </div>
+      <a class="btn btn--navy" href="#contact" data-mode="ask" data-prefill="smpMsg"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="smpGo">Be om prøvescene</span></a>
+    </div>
     <p class="pri__note rv"><span data-i18n="priNote">Alle priser er eks. mva. Leveringstiden regnes fra godkjent manus.</span> <span data-i18n="priAsk">Trenger dere noe annet?</span> <a href="#contact" data-mode="ask" data-i18n="priAskGo">Be om tilbud</a></p>
   </div>
 </section>
@@ -229,12 +258,12 @@
             <div class="feed">
               <div class="post"><i></i><i></i></div>
               <div class="post"><i></i><i></i></div>
-              <div class="post post--ad"><img src="./assets/img/icon.webp" alt="" width="240" height="222" loading="lazy" decoding="async"></div>
+              <div class="post"><i></i><i></i></div>
+              <div class="post post--ad"><video class="lv" muted loop playsinline preload="none" tabindex="-1" poster="./assets/svc/ad.webp" src="./assets/svc/ad.mp4" width="320" height="320"></video><span class="post__cta"><i></i><b></b></span></div>
               <div class="post"><i></i><i></i></div>
               <div class="post"><i></i><i></i></div>
               <div class="post"><i></i><i></i></div>
               <div class="post"><i></i><i></i></div>
-              <div class="post post--ad"><img src="./assets/img/icon.webp" alt="" width="240" height="222" loading="lazy" decoding="async"></div>
             </div>
           </div>
         </div>
@@ -242,13 +271,10 @@
 
       <article class="card rv" data-anim>
         <div class="card__vis vis-explain" aria-hidden="true">
-          <svg viewBox="0 0 320 170" class="ex">
-            <path class="ex__line" pathLength="100" d="M52 118 C 92 118, 92 52, 160 52 S 228 118, 268 118"/>
-            <g class="ex__n ex__n--1"><rect x="24" y="92" width="56" height="52" rx="14"/><rect class="ex__b" x="36" y="110" width="32" height="6" rx="3"/><rect class="ex__b" x="36" y="122" width="20" height="6" rx="3"/></g>
-            <g class="ex__n ex__n--2"><rect x="132" y="26" width="56" height="52" rx="14"/><rect class="ex__b" x="144" y="44" width="32" height="6" rx="3"/><rect class="ex__b" x="144" y="56" width="20" height="6" rx="3"/></g>
-            <g class="ex__n ex__n--3"><rect x="240" y="92" width="56" height="52" rx="14"/><rect class="ex__b" x="252" y="110" width="32" height="6" rx="3"/><rect class="ex__b" x="252" y="122" width="20" height="6" rx="3"/></g>
-            <circle class="ex__dot" r="7"/>
-          </svg>
+          <div class="mini">
+            <div class="mini__scr"><video class="lv" muted loop playsinline preload="none" tabindex="-1" poster="./assets/svc/explain.webp" src="./assets/svc/explain.mp4" width="560" height="316"></video></div>
+            <div class="mini__bar"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+          </div>
         </div>
         <div class="card__txt">
           <h3 data-i18n="svc2Title">Forklaringsfilmer</h3>
@@ -258,8 +284,7 @@
 
       <article class="card rv" data-anim>
         <div class="card__vis vis-brand" aria-hidden="true">
-          <div class="orbs"><i class="orb orb--s"></i><i class="orb orb--l"><b></b><b></b></i><i class="orb orb--m"></i></div>
-          <div class="vis-brand__sw"><i></i><i></i><i></i><i></i></div>
+          <div class="faces"><span class="face face--a"><img src="./assets/svc/face_shipshine.webp" alt="" width="224" height="224" loading="lazy" decoding="async"></span><span class="face face--b"><img src="./assets/svc/face_student.webp" alt="" width="224" height="224" loading="lazy" decoding="async"></span><span class="face face--c"><img src="./assets/svc/face_nocase.webp" alt="" width="224" height="224" loading="lazy" decoding="async"></span></div>
         </div>
         <div class="card__txt">
           <h3 data-i18n="svc3Title">Figurer i deres uttrykk</h3>
@@ -272,9 +297,8 @@
           <h3 data-i18n="svc4Title">Korte klipp til sosiale medier</h3>
           <p data-i18n="svc4Body">Kortere versjoner og utsnitt av filmen, klare for Reels, Stories, TikTok og Shorts.</p>
         </div>
-        <div class="card__vis vis-loop" aria-hidden="true">
-          <svg viewBox="0 0 200 200" class="ring"><circle class="ring__bg" cx="100" cy="100" r="88"/><circle class="ring__fg" cx="100" cy="100" r="88" pathLength="100"/></svg>
-          <span class="vis-loop__play"><svg viewBox="0 0 24 24"><polygon points="8 5 20 12 8 19 8 5"/></svg></span>
+        <div class="card__vis vis-clips" aria-hidden="true">
+          <div class="clips"><span class="clipv clipv--l"><video class="lv" muted loop playsinline preload="none" tabindex="-1" poster="./assets/svc/clip1.webp" src="./assets/svc/clip1.mp4" width="202" height="360"></video></span><span class="clipv clipv--c"><video class="lv" muted loop playsinline preload="none" tabindex="-1" poster="./assets/svc/clip2.webp" src="./assets/svc/clip2.mp4" width="202" height="360"></video></span><span class="clipv clipv--r"><video class="lv" muted loop playsinline preload="none" tabindex="-1" poster="./assets/svc/clip3.webp" src="./assets/svc/clip3.mp4" width="202" height="360"></video></span></div>
         </div>
       </article>
     </div>
@@ -329,13 +353,41 @@
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="sec sec--white sec--faq" id="faq">
+  <div class="wrap faq">
+    <div class="sec__head rv">
+      <p class="label"><span class="label__n">06</span><span data-i18n="faqLabel">Spørsmål og svar</span></p>
+      <h2 data-i18n="faqTitle">Greit å vite før dere bestiller.</h2>
+    </div>
+    <div class="faq__list rv">
+      <details class="acc">
+        <summary><span class="acc__q" data-i18n="faq1Q">Hvem eier filmen?</span><svg class="ico acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="acc__a"><p data-i18n="faq1A">Dere. Når sluttfakturaen er betalt, får dere de ferdige filene og kan bruke filmen fritt i egne kanaler og annonser, uten tidsbegrensning.</p></div>
+      </details>
+      <details class="acc">
+        <summary><span class="acc__q" data-i18n="faq2Q">Hvordan bruker dere KI?</span><svg class="ico acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="acc__a"><p data-i18n="faq2A">Filmene lages med KI-assisterte verktøy og regisseres av et menneske, fra første utkast til ferdig film. Dere godkjenner manus og storyboard før animasjonen starter.</p></div>
+      </details>
+      <details class="acc">
+        <summary><span class="acc__q" data-i18n="faq3Q">Hva om vi ikke er fornøyd med manuset?</span><svg class="ico acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="acc__a"><p data-i18n="faq3A">Da endrer vi det før vi går videre. Animasjonen starter først når dere har godkjent manuset, og leveringstiden regnes fra den dagen.</p></div>
+      </details>
+      <details class="acc">
+        <summary><span class="acc__q" data-i18n="faq4Q">Kommer mva. i tillegg?</span><svg class="ico acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="acc__a"><p data-i18n="faq4A">Alle priser er oppgitt eks. mva. Eventuell mva. kommer i tillegg og står tydelig i bekreftelsen dere får før oppdraget starter.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- BOOKING -->
 <section class="sec sec--sky" id="contact">
   <img class="ctc__cloud ctc__cloud--1" src="./assets/img/cloud_l.webp" alt="" width="1000" height="506" loading="lazy" decoding="async">
   <img class="ctc__cloud ctc__cloud--2" src="./assets/img/cloud_s.webp" alt="" width="520" height="336" loading="lazy" decoding="async">
   <div class="wrap ctc">
     <div class="ctc__copy rv">
-      <p class="label"><span class="label__n">06</span><span data-i18n="ctcLabel">Bestill</span></p>
+      <p class="label"><span class="label__n">07</span><span data-i18n="ctcLabel">Bestill</span></p>
       <h2 id="ctcTitle" data-i18n="ctcTitle">Bestill filmen din</h2>
       <p class="sec__lede" id="ctcBody" data-i18n="ctcBody">Velg pakke og fortell kort hva filmen skal si. Du får svar innen én arbeidsdag, og betaler ingenting før oppdraget er bekreftet.</p>
       <p class="ctc__alt"><span id="ctcAlt" data-i18n="ctcAlt">Vil dere ha et tilbud eller vite mer først?</span> <a href="#contact" id="ctcSwitch" data-mode="ask" data-i18n="ctcAltGo">Send en forespørsel</a></p>
@@ -434,6 +486,6 @@
   </div>
 </dialog>
 
-<script src="./app.js?v=9" defer></script>
+<script src="./app.js?v=10" defer></script>
 </body>
 </html>

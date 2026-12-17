@@ -21,9 +21,9 @@
     skip: 'Skip to content', navLabel: 'Main menu', langLabel: 'Language', ftrNavLabel: 'Footer menu',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
     navFilms: 'Films', navPrices: 'Prices', navServices: 'Services', navFormats: 'Formats', navProcess: 'Process', navContact: 'Book',
-    ctaStart: 'Book a film', ctaSee: 'See the films',
+    ctaStart: 'Book a film', ctaPrices: 'See prices',
     heroLabel: '3D animated films for companies',
-    heroTitle: '3D animated films that lift your message.',
+    heroTitle: '3D animated film at a fixed price.', heroTitle2: 'Delivered in 5 to 10 working days.',
     heroLede: 'Motionairy makes tailor-made 3D animated explainer films and commercials for companies, with characters and a look shaped to your brand.',
     wmAlt: 'The Motionairy logo in 3D', tlPause: 'Pause the clip', tlPlay: 'Play the clip', heroVidLabel: 'Excerpt from the film we made for Student',
     tlHint: 'Drag the timeline', tlSlider: 'Timeline for the film clip',
@@ -77,6 +77,7 @@
     fNote: 'Your details are only used to handle your booking.',
     errReq: 'Please fill in this field.', errEmail: 'Please enter a valid e-mail address.',
     doneTitle: 'Thank you, your booking has been received.', doneBody: 'We will reply within one working day.',
+    pfFrom: 'A film in this style: from', priT1: 'Half is invoiced at the start, the rest when the film is approved.', priT2: 'Two rounds of changes are included.', priT3: 'The delivery date is agreed in writing.', addTitle: 'Add-ons', addHint: 'Extra length, more formats, languages and express', add1: 'Extra length, per started 10 seconds', add2: 'One extra format', add3: 'All four formats (16:9, 1:1, 4:5 and 9:16)', add4: 'Three short clips cut from the film', add5: 'Extra language version with new voice and text', add6: 'Norwegian voice-over on a Commercial', add7: 'Extra round of changes', add8: 'Your own mascot or character made for reuse', add9: 'Express: half the delivery time, when we have capacity', add9v: '+25%, minimum NOK\u00a02,900', addNote: 'Add-ons are ex. VAT and come on top of the package price.', smpTitle: 'Not sure? Get a free sample scene.', smpBody: 'We make a sample scene of 6 to 8 seconds with your product, so you can see the style before you decide. The offer is for companies.', smpGo: 'Ask for a sample scene', smpMsg: 'We would like a free sample scene.\nCompany and website: \nProduct or service: ', faqLabel: 'Questions and answers', faqTitle: 'Good to know before you book.', faq1Q: 'Who owns the film?', faq1A: 'You do. Once the final invoice is paid, you receive the finished files and can use the film freely in your own channels and ads, with no time limit.', faq2Q: 'How do you use AI?', faq2A: 'The films are made with AI-assisted tools and directed by a person, from first draft to finished film. You approve the script and storyboard before animation begins.', faq3Q: 'What if we are not happy with the script?', faq3A: 'Then we change it before moving on. Animation only starts once you have approved the script, and the delivery time counts from that day.', faq4Q: 'Is VAT added on top?', faq4A: 'All prices are stated ex. VAT. Any VAT comes in addition and is shown clearly in the confirmation you receive before the job starts.',
     vat: 'ex. VAT',
     ftrLine: '3D animated explainer films and commercials for companies.',
     ftrPart: 'Motionairy is part of Student AS', ftrOrg: 'Org. no.', privacy: 'Privacy',
@@ -90,6 +91,7 @@
     tlPause: 'Sett klippet p\u00e5 pause', tlPlay: 'Spill av klippet',
     menuOpen: '\u00c5pne menyen', menuClose: 'Lukk menyen',
     pfPlay: 'Spill av filmen',
+    smpMsg: 'Vi \u00f8nsker en gratis pr\u00f8vescene.\nBedrift og nettside: \nProdukt eller tjeneste: ',
     msgMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med bestillingen klar til sending.',
     msgFail: 'Noe gikk galt, og bestillingen ble ikke sendt. Pr\u00f8v igjen, eller skriv til',
     vat: 'eks. mva.',
@@ -262,13 +264,23 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     $$('.rv').forEach(function (el) { rvObs.observe(el); });
     var liveObs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
+      es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); syncLive(e.target, e.isIntersecting); });
     }, { threshold: 0.15 });
     $$('[data-anim]').forEach(function (el) { liveObs.observe(el); });
   } else {
     $$('.rv').forEach(function (el) { el.classList.add('is-in'); });
-    $$('[data-anim]').forEach(function (el) { el.classList.add('is-live'); });
+    $$('[data-anim]').forEach(function (el) { el.classList.add('is-live'); syncLive(el, true); });
   }
+  /* service cards: the small film clips load and play only while their card is on screen; with reduced motion they stay as still images */
+  function syncLive(card, on) {
+    $$('video.lv', card).forEach(function (v) {
+      if (on && !reduced) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+  }
+  $$('.mini').forEach(function (m) {
+    var v = $('video', m);
+    if (v) v.addEventListener('timeupdate', function () { if (v.duration) m.style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
+  });
 
   /* ---------- films: silent preview on hover, full film with sound in a dialog ---------- */
   var lb = $('#lb'), lbV = $('#lbVideo'), lbT = $('#lbTitle');
@@ -368,6 +380,7 @@
   }
   function syncPrices() {
     $$('[data-price]').forEach(function (el) { el.textContent = fmtPrice(PRICE[el.dataset.price]); });
+    $$('[data-amt]').forEach(function (el) { el.textContent = fmtPrice(parseInt(el.dataset.amt, 10)); });
     syncSum();
   }
   function picked() { var c = form && $('input[name="package"]:checked', form); return c ? c.value : ''; }
@@ -417,6 +430,7 @@
   $$('a[href="#contact"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       setMode(a.dataset.mode || 'book');
+      if (a.dataset.prefill) { var pm = $('#a-msg'); if (pm && !pm.value.trim()) pm.value = t(a.dataset.prefill); }
       if (a.id === 'ctcSwitch') {
         ev.preventDefault();
         var tl = $('#formTabs'); if (tl) tl.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
