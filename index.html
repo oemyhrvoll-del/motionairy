@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=5">
+<link rel="stylesheet" href="./style.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -205,7 +205,7 @@
         </article>
       </li>
     </ul>
-    <p class="pri__note rv" data-i18n="priNote">Alle priser er eks. mva. Leveringstiden regnes fra godkjent manus.</p>
+    <p class="pri__note rv"><span data-i18n="priNote">Alle priser er eks. mva. Leveringstiden regnes fra godkjent manus.</span> <span data-i18n="priAsk">Trenger dere noe annet?</span> <a href="#contact" data-mode="ask" data-i18n="priAskGo">Be om tilbud</a></p>
   </div>
 </section>
 
@@ -335,14 +335,18 @@
   <div class="wrap ctc">
     <div class="ctc__copy rv">
       <p class="label"><span class="label__n">06</span><span data-i18n="ctcLabel">Bestill</span></p>
-      <h2 data-i18n="ctcTitle">Bestill filmen din</h2>
-      <p class="sec__lede" data-i18n="ctcBody">Velg pakke og fortell kort hva filmen skal si. Du får svar innen én arbeidsdag, og betaler ingenting før oppdraget er bekreftet.</p>
-      <p class="ctc__alt"><span data-i18n="ctcAlt">Har dere spørsmål først?</span> <a href="mailto:hei@motionairy.no">hei@motionairy.no</a></p>
+      <h2 id="ctcTitle" data-i18n="ctcTitle">Bestill filmen din</h2>
+      <p class="sec__lede" id="ctcBody" data-i18n="ctcBody">Velg pakke og fortell kort hva filmen skal si. Du får svar innen én arbeidsdag, og betaler ingenting før oppdraget er bekreftet.</p>
+      <p class="ctc__alt"><span id="ctcAlt" data-i18n="ctcAlt">Vil dere ha et tilbud eller vite mer først?</span> <a href="#contact" id="ctcSwitch" data-mode="ask" data-i18n="ctcAltGo">Send en forespørsel</a></p>
       <img class="ctc__logo" src="./assets/img/logo3d.webp" alt="" width="1100" height="479" loading="lazy" decoding="async">
     </div>
 
     <div class="ctc__panel rv">
-    <form class="form" id="form" novalidate>
+    <div class="tabs" role="tablist" aria-label="Velg skjema" data-i18n-aria="tabsLabel" id="formTabs">
+      <button type="button" role="tab" class="tabs__b is-on" id="tab-book" aria-selected="true" aria-controls="form" data-mode="book" data-i18n="tabBook">Bestill film</button>
+      <button type="button" role="tab" class="tabs__b" id="tab-ask" aria-selected="false" aria-controls="formAsk" tabindex="-1" data-mode="ask" data-i18n="tabAsk">Tilbud og spørsmål</button>
+    </div>
+    <form class="form" id="form" role="tabpanel" aria-labelledby="tab-book" novalidate>
       <fieldset class="pks" id="f-pack">
         <legend data-i18n="fPack">Pakke</legend>
         <label class="pk"><input type="radio" name="package" value="Reklamefilm" required><span class="pk__box"><span class="pk__name" data-i18n="typeAd">Reklamefilm</span><span class="pk__price" data-price="Reklamefilm"></span></span></label>
@@ -363,14 +367,31 @@
       <div class="fld"><label for="f-when"><span data-i18n="fWhen">Når trenger dere filmen?</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><input id="f-when" name="deadline" type="text" autocomplete="off"></div>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
-        <button class="btn btn--signal" type="submit" id="formSend"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="fSend">Send bestilling</span></button>
+        <button class="btn btn--signal" type="submit"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="fSend">Send bestilling</span></button>
         <p class="form__note" data-i18n="fNote">Opplysningene brukes kun til å behandle bestillingen.</p>
       </div>
-      <p class="form__msg" id="formMsg" role="status" aria-live="polite" hidden></p>
+      <p class="form__msg" role="status" aria-live="polite" hidden></p>
+    </form>
+    <form class="form" id="formAsk" role="tabpanel" aria-labelledby="tab-ask" novalidate hidden>
+      <div class="form__row">
+        <div class="fld"><label for="a-name" data-i18n="fName">Navn</label><input id="a-name" name="name" type="text" autocomplete="name" required><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
+        <div class="fld"><label for="a-company"><span data-i18n="fCompany">Bedrift</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><input id="a-company" name="company" type="text" autocomplete="organization"></div>
+      </div>
+      <div class="form__row">
+        <div class="fld"><label for="a-email" data-i18n="fEmail">E-post</label><input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="fld__err" data-i18n="errEmail">Skriv inn en gyldig e-postadresse.</p></div>
+        <div class="fld"><label for="a-phone"><span data-i18n="fPhone">Telefon</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><input id="a-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="fld"><label for="a-msg" data-i18n="aMsg">Hva ønsker dere tilbud på, eller hva lurer dere på?</label><textarea id="a-msg" name="message" rows="5" required></textarea><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form__foot">
+        <button class="btn btn--signal" type="submit"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="aSend">Send forespørsel</span></button>
+        <p class="form__note" data-i18n="aNote">Opplysningene brukes kun til å svare på forespørselen.</p>
+      </div>
+      <p class="form__msg" role="status" aria-live="polite" hidden></p>
     </form>
     <div class="form form--done" id="formDone" role="status" tabindex="-1" hidden>
       <span class="done__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-      <h3 data-i18n="doneTitle">Takk, bestillingen er mottatt.</h3>
+      <h3 id="doneTitle" data-i18n="doneTitle">Takk, bestillingen er mottatt.</h3>
       <p data-i18n="doneBody">Vi svarer innen én arbeidsdag.</p>
       <p class="done__sum" id="doneSum"></p>
     </div>
@@ -408,6 +429,6 @@
   </div>
 </dialog>
 
-<script src="./app.js?v=5" defer></script>
+<script src="./app.js?v=6" defer></script>
 </body>
 </html>

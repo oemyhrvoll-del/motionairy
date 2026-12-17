@@ -59,7 +59,16 @@
     prcNote: 'The films are made with AI-assisted tools and directed by a person, from first draft to finished film.',
     ctcLabel: 'Book', ctcTitle: 'Book your film',
     ctcBody: 'Choose a package and tell us briefly what the film should say. You get a reply within one working day, and pay nothing until the job is confirmed.',
-    ctcAlt: 'Questions first?',
+    ctcAlt: 'Want a quote or more information first?', ctcAltGo: 'Send an enquiry',
+    askTitle: 'Ask for a quote', askBody: 'Tell us briefly what you need or what you are wondering about. You get a reply within one working day, with no obligation.',
+    askAlt: 'Ready to book?', askAltGo: 'Go to booking',
+    tabsLabel: 'Choose a form', tabBook: 'Book a film', tabAsk: 'Quote and questions',
+    aMsg: 'What would you like a quote for, or what are you wondering about?', aSend: 'Send enquiry',
+    aNote: 'Your details are only used to answer your enquiry.',
+    askDoneTitle: 'Thank you, your enquiry has been received.',
+    askMail: 'Your e-mail program should now open with the enquiry ready to send.',
+    askFail: 'Something went wrong and the enquiry was not sent. Please try again, or write to',
+    priAsk: 'Need something else?', priAskGo: 'Ask for a quote',
     fPack: 'Package', fVat: 'Prices are ex. VAT.', errPack: 'Please choose a package.',
     fName: 'Name', fCompany: 'Company', fEmail: 'E-mail', fPhone: 'Phone',
     fAbout: 'What should the film be about?', fWhen: 'When do you need the film?',
@@ -82,6 +91,11 @@
     msgMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med bestillingen klar til sending.',
     msgFail: 'Noe gikk galt, og bestillingen ble ikke sendt. Pr\u00f8v igjen, eller skriv til',
     vat: 'eks. mva.',
+    askTitle: 'Be om tilbud', askBody: 'Fortell kort hva dere trenger eller lurer p\u00e5. Du f\u00e5r svar innen \u00e9n arbeidsdag, helt uforpliktende.',
+    askAlt: 'Klar til \u00e5 bestille?', askAltGo: 'G\u00e5 til bestilling',
+    askDoneTitle: 'Takk, foresp\u00f8rselen er mottatt.',
+    askMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med foresp\u00f8rselen klar til sending.',
+    askFail: 'Noe gikk galt, og foresp\u00f8rselen ble ikke sendt. Pr\u00f8v igjen, eller skriv til',
     msgSending: 'Sender\u2026',
     title: doc.title,
     desc: ($('meta[name="description"]') || {}).content || ''
@@ -337,8 +351,8 @@
     pick(0);
   }
 
-  /* ---------- booking form ---------- */
-  var form = $('#form'), msg = $('#formMsg'), done = $('#formDone'), sendBtn = $('#formSend');
+  /* ---------- booking and enquiry forms ---------- */
+  var form = $('#form'), askForm = $('#formAsk'), done = $('#formDone');
   /* where the visitor arrived, kept in memory only (no cookies, no storage) */
   var ARRIVAL = { url: window.location.href, referrer: doc.referrer || '' };
 
@@ -356,9 +370,58 @@
   }
   function picked() { var c = form && $('input[name="package"]:checked', form); return c ? c.value : ''; }
   function packName(v) { var c = form && $('input[name="package"][value="' + v + '"]', form); return c ? $('.pk__name', c.parentNode).textContent : v; }
-  function syncSum() { var s = $('#doneSum'), v = s && s.dataset.pack; if (v) s.textContent = packName(v) + ' \u00b7 ' + fmtPrice(PRICE[v]) + ' ' + t('vat'); }
+  function syncSum() { var s = $('#doneSum'), v = s && s.dataset.pack; if (s) s.textContent = v ? packName(v) + ' \u00b7 ' + fmtPrice(PRICE[v]) + ' ' + t('vat') : ''; }
 
-  /* price cards: "Bestill" opens the form with that package selected */
+  /* status line under a form; re-rendered when the language changes */
+  var lastMsgEl = null;
+  function showMsg(key, el) {
+    if (el) lastMsgEl = el;
+    var m = lastMsgEl; if (!m) return;
+    lastMsgKey = key; m.hidden = false; m.textContent = t(key);
+    if (/Fail$/.test(key) && CONFIG.contactEmail) {
+      var a = doc.createElement('a'); a.href = 'mailto:' + CONFIG.contactEmail; a.textContent = CONFIG.contactEmail;
+      m.appendChild(doc.createTextNode(' ')); m.appendChild(a); m.appendChild(doc.createTextNode('.'));
+    }
+  }
+  function clearMsg() { if (lastMsgEl) lastMsgEl.hidden = true; lastMsgKey = null; }
+
+  /* two forms in one panel: "book" (order a package now) and "ask" (quote or question) */
+  var MODES = {
+    book: { form: form, title: 'ctcTitle', body: 'ctcBody', alt: 'ctcAlt', go: 'ctcAltGo', other: 'ask' },
+    ask: { form: askForm, title: 'askTitle', body: 'askBody', alt: 'askAlt', go: 'askAltGo', other: 'book' }
+  };
+  var mode = 'book', formTabs = $$('#formTabs [role="tab"]');
+  function setKey(el, key) { if (el) { el.dataset.i18n = key; el.textContent = t(key); } }
+  function setMode(m) {
+    if (!MODES[m] || !form || !askForm) return;
+    mode = m;
+    var cfg = MODES[m];
+    formTabs.forEach(function (b) { var on = b.dataset.mode === m; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    form.hidden = m !== 'book'; askForm.hidden = m !== 'ask'; if (done) done.hidden = true;
+    clearMsg();
+    setKey($('#ctcTitle'), cfg.title); setKey($('#ctcBody'), cfg.body); setKey($('#ctcAlt'), cfg.alt);
+    var sw = $('#ctcSwitch'); if (sw) { setKey(sw, cfg.go); sw.dataset.mode = cfg.other; }
+  }
+  formTabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+    b.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.preventDefault();
+      var n = formTabs[(i + (ev.key === 'ArrowRight' ? 1 : formTabs.length - 1)) % formTabs.length];
+      setMode(n.dataset.mode); n.focus();
+    });
+  });
+  /* links elsewhere on the page open the right form */
+  $$('a[href="#contact"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      setMode(a.dataset.mode || 'book');
+      if (a.id === 'ctcSwitch') {
+        ev.preventDefault();
+        var tl = $('#formTabs'); if (tl) tl.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+      }
+    });
+  });
+  /* price cards: "Bestill" opens the booking form with that package selected */
   $$('[data-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (!form) return;
@@ -366,62 +429,87 @@
       if (c) { c.checked = true; checkPack(); }
     });
   });
-  function showMsg(key) {
-    lastMsgKey = key; msg.hidden = false; msg.textContent = t(key);
-    if (key === 'msgFail' && CONFIG.contactEmail) {
-      var a = doc.createElement('a'); a.href = 'mailto:' + CONFIG.contactEmail; a.textContent = CONFIG.contactEmail;
-      msg.appendChild(doc.createTextNode(' ')); msg.appendChild(a); msg.appendChild(doc.createTextNode('.'));
-    }
-  }
   function checkPack() { var ok = !!picked(), f = $('#f-pack'); if (f) f.classList.toggle('is-bad', !ok); return ok; }
-  if (form) {
-    var req = $$('input[required]:not([type="radio"]), textarea[required]', form);
+
+  var busy = false;
+  function showDone(titleKey, pack) {
+    var s = $('#doneSum'); if (s) { s.dataset.pack = pack || ''; syncSum(); }
+    setKey($('#doneTitle'), titleKey);
+    clearMsg(); form.hidden = true; askForm.hidden = true; done.hidden = false;
+    try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
+    var top = done.getBoundingClientRect().top;
+    if (top < 80 || top > window.innerHeight - 160) done.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  }
+  /* opts.build(val) returns the fields to send; opts.pre() runs extra checks and returns an element to focus, or null */
+  function wire(f, opts) {
+    if (!f) return;
+    var msg = $('.form__msg', f), btn = $('button[type="submit"]', f);
+    var req = $$('input[required]:not([type="radio"]), textarea[required]', f);
     var check = function (inp) { var ok = inp.checkValidity() && inp.value.trim() !== ''; inp.closest('.fld').classList.toggle('is-bad', !ok); inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; };
     req.forEach(function (inp) { inp.addEventListener('input', function () { if (inp.closest('.fld').classList.contains('is-bad')) check(inp); }); });
-    $$('input[name="package"]', form).forEach(function (c) { c.addEventListener('change', checkPack); });
-    var busy = false;
-    var setBusy = function (on) { busy = on; if (sendBtn) { sendBtn.disabled = on; sendBtn.setAttribute('aria-busy', on ? 'true' : 'false'); } };
-    var showDone = function (pack) {
-      var s = $('#doneSum'); if (s) { s.dataset.pack = pack; syncSum(); }
-      lastMsgKey = null; form.hidden = true; done.hidden = false;
-      try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
-      var top = done.getBoundingClientRect().top;
-      if (top < 80 || top > window.innerHeight - 160) done.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
-    };
-    form.addEventListener('submit', function (ev) {
+    var setBusy = function (on) { busy = on; if (btn) { btn.disabled = on; btn.setAttribute('aria-busy', on ? 'true' : 'false'); } };
+    f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (busy) return;
-      var okPack = checkPack();
+      var first = opts.pre ? opts.pre() : null;
       var bad = req.filter(function (inp) { return !check(inp); });
-      if (!okPack) { $('input[name="package"]', form).focus(); return; }
+      if (first) { first.focus(); return; }
       if (bad.length) { bad[0].focus(); return; }
-      var fd = new FormData(form);
+      var fd = new FormData(f);
       if (fd.get('website')) return;
-      var pack = picked(), val = function (k) { return String(fd.get(k) || '').trim(); };
-      var data = {
-        subject: 'Bestilling: ' + pack + ' \u2013 ' + val('company'),
-        from_name: 'motionairy.no',
-        package: pack,
-        price: String(PRICE[pack] || '') + ' kr eks. mva.',
-        name: val('name'), company: val('company'), email: val('email'), phone: val('phone'),
-        about: val('about'), deadline: val('deadline'), language: lang,
-        landing_page: ARRIVAL.url, referrer: ARRIVAL.referrer
-      };
+      var val = function (k) { return String(fd.get(k) || '').trim(); };
+      var data = opts.build(val);
+      data.from_name = 'motionairy.no'; data.language = lang;
+      data.landing_page = ARRIVAL.url; data.referrer = ARRIVAL.referrer;
       if (CONFIG.formEndpoint) {
         if (CONFIG.formKey) data.access_key = CONFIG.formKey;
-        setBusy(true); showMsg('msgSending');
+        setBusy(true); showMsg('msgSending', msg);
         var ctl = window.AbortController ? new AbortController() : null;
         var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
         fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(r.status); }); })
-          .then(function () { clearTimeout(timer); setBusy(false); form.reset(); msg.hidden = true; showDone(pack); })
-          .catch(function () { clearTimeout(timer); setBusy(false); showMsg('msgFail'); });
+          .then(function () { clearTimeout(timer); setBusy(false); f.reset(); showDone(opts.doneKey, data.package); })
+          .catch(function () { clearTimeout(timer); setBusy(false); showMsg(opts.failKey, msg); });
       } else if (CONFIG.contactEmail) {
-        var body = [data.package + ' (' + data.price + ')', '', data.name, data.company, data.email, data.phone, '', data.about, '', data.deadline].join('\n');
-        window.location.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
-        showMsg('msgMail');
+        window.location.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(opts.mail(data));
+        showMsg(opts.mailKey, msg);
       }
     });
+  }
+  if (form && askForm && done) {
+    $$('input[name="package"]', form).forEach(function (c) { c.addEventListener('change', checkPack); });
+    wire(form, {
+      doneKey: 'doneTitle', failKey: 'msgFail', mailKey: 'msgMail',
+      pre: function () { return checkPack() ? null : $('input[name="package"]', form); },
+      build: function (val) {
+        var pack = picked();
+        return {
+          subject: 'Bestilling: ' + pack + ' \u2013 ' + val('company'), type: 'Bestilling',
+          package: pack, price: String(PRICE[pack] || '') + ' kr eks. mva.',
+          name: val('name'), company: val('company'), email: val('email'), phone: val('phone'),
+          about: val('about'), deadline: val('deadline')
+        };
+      },
+      mail: function (d) { return [d.package + ' (' + d.price + ')', '', d.name, d.company, d.email, d.phone, '', d.about, '', d.deadline].join('\n'); }
+    });
+    wire(askForm, {
+      doneKey: 'askDoneTitle', failKey: 'askFail', mailKey: 'askMail',
+      build: function (val) {
+        return {
+          subject: 'Foresp\u00f8rsel: ' + (val('company') || val('name')), type: 'Foresp\u00f8rsel',
+          name: val('name'), company: val('company'), email: val('email'), phone: val('phone'),
+          message: val('message')
+        };
+      },
+      mail: function (d) { return [d.name, d.company, d.email, d.phone, '', d.message].join('\n'); }
+    });
+    /* motionairy.no/#tilbud opens the enquiry form directly */
+    if (/^#(tilbud|offer)$/.test(window.location.hash)) {
+      setMode('ask');
+      var moved = false, goAsk = function () { var c = $('#contact'); if (c && !moved) c.scrollIntoView(); };
+      ['wheel', 'touchstart', 'keydown'].forEach(function (e) { window.addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
+      goAsk(); window.addEventListener('load', function () { goAsk(); setTimeout(goAsk, 500); setTimeout(goAsk, 1500); });
+    }
   }
   syncPrices();
 
