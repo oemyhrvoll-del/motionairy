@@ -2,11 +2,12 @@
 (function () {
   'use strict';
 
-  /* Where enquiries go.
-     formEndpoint + accessKey: Web3Forms delivers each enquiry to hei@motionairy.no.
-       The access key is public by design and safe to keep in client-side code.
-     contactEmail: shown to the visitor if sending fails; also the fallback if formEndpoint is empty. */
-  var CONFIG = { formEndpoint: 'https://api.web3forms.com/submit', accessKey: '6a4a4f6c-94c3-4486-adc1-3b3d1d72c241', contactEmail: 'hei@motionairy.no' };
+  /* Where bookings go.
+     formEndpoint: a form service URL that accepts a JSON POST and forwards it by e-mail.
+     formKey: the public form key, for services that expect one in the body (sent as access_key).
+     contactEmail: shown as the fallback if sending fails; also used if no endpoint is set.
+     PRICES: each price is written once, on its price card in index.html (data-price). The form reads it from there. */
+  var CONFIG = { formEndpoint: 'https://api.web3forms.com/submit', formKey: '6a4a4f6c-94c3-4486-adc1-3b3d1d72c241', contactEmail: 'hei@motionairy.no' };
 
   var doc = document, root = doc.documentElement;
   var $ = function (s, c) { return (c || doc).querySelector(s); };
@@ -19,8 +20,8 @@
   var EN = {
     skip: 'Skip to content', navLabel: 'Main menu', langLabel: 'Language', ftrNavLabel: 'Footer menu',
     menuOpen: 'Open the menu', menuClose: 'Close the menu',
-    navFilms: 'Films', navPrices: 'Prices', navServices: 'Services', navFormats: 'Formats', navProcess: 'Process', navContact: 'Contact',
-    ctaStart: 'Start a project', ctaSee: 'See the films',
+    navFilms: 'Films', navPrices: 'Prices', navServices: 'Services', navFormats: 'Formats', navProcess: 'Process', navContact: 'Book',
+    ctaStart: 'Book a film', ctaSee: 'See the films',
     heroLabel: '3D animated films for companies',
     heroTitle: '3D animated films that lift your message.',
     heroLede: 'Motionairy makes tailor-made 3D animated explainer films and commercials for companies, with characters and a look shaped to your brand.',
@@ -33,9 +34,8 @@
     typeCampaign: 'Campaign package',
     fmtShots: 'Stills from the film about the Christmas quiz at Festiviteten, shown in the selected format',
     priLabel: 'Prices', priTitle: 'Fixed price. Finished film in days, not weeks.',
-    priRec: 'We recommend', priVat: 'ex. VAT', priPick: 'Choose this',
-    priPick1: 'Choose this: Commercial', priPick2: 'Choose this: Explainer film', priPick3: 'Choose this: Campaign package',
-    pri1Price: 'NOK\u00a014,500', pri2Price: 'NOK\u00a026,800', pri3Price: 'NOK\u00a046,800',
+    priRec: 'We recommend', priVat: 'ex. VAT', priPick: 'Book',
+    priPick1: 'Book: Commercial', priPick2: 'Book: Explainer film', priPick3: 'Book: Campaign package',
     pri1a: 'Up to 30 seconds.', pri1b: 'Script, characters in your style, music and text.', pri1c: 'One format.', pri1d: 'Two rounds of changes.', pri1e: 'Delivered in 5 working days.',
     pri2a: 'Up to 60 seconds.', pri2b: 'Script and storyboard, Norwegian voice-over, music and subtitles.', pri2c: 'Two formats.', pri2d: 'Two rounds of changes.', pri2e: 'Delivered in 7 working days.',
     pri3a: 'A film of up to 90 seconds, a 30-second commercial version and three short clips.', pri3b: 'All four formats.', pri3c: 'Delivered in 10 working days.',
@@ -57,18 +57,20 @@
     prc3Title: 'Design and animation', prc3Body: 'Characters and settings are built in your brand\u2019s colours and look, then set in motion in 3D.',
     prc4Title: 'Delivery', prc4Body: 'You receive finished files in the formats you need, ready to publish.',
     prcNote: 'The films are made with AI-assisted tools and directed by a person, from first draft to finished film.',
-    ctcLabel: 'Contact', ctcTitle: 'Got a message that deserves to be seen?',
-    ctcBody: 'Tell us briefly what you need, and Motionairy will get in touch for a no-obligation chat.',
-    fName: 'Name', fCompany: 'Company', fEmail: 'E-mail', fNeed: 'What do you need?',
-    needClips: 'Short clips', needUnsure: 'Not sure yet',
-    fMsg: 'About the project', fOpt: '(optional)', fSend: 'Send enquiry',
-    fNote: 'Your details are only used to reply to your enquiry.',
+    ctcLabel: 'Book', ctcTitle: 'Book your film',
+    ctcBody: 'Choose a package and tell us briefly what the film should say. You get a reply within one working day, and pay nothing until the job is confirmed.',
+    ctcAlt: 'Questions first?',
+    fPack: 'Package', fVat: 'Prices are ex. VAT.', errPack: 'Please choose a package.',
+    fName: 'Name', fCompany: 'Company', fEmail: 'E-mail', fPhone: 'Phone',
+    fAbout: 'What should the film be about?', fWhen: 'When do you need the film?',
+    fOpt: '(optional)', fSend: 'Send booking',
+    fNote: 'Your details are only used to handle your booking.',
     errReq: 'Please fill in this field.', errEmail: 'Please enter a valid e-mail address.',
+    doneTitle: 'Thank you, your booking has been received.', doneBody: 'We will reply within one working day.',
+    vat: 'ex. VAT',
     ftrLine: '3D animated explainer films and commercials for companies.',
-    msgSent: 'Thank you. Your enquiry has been sent.',
-    msgMail: 'Your e-mail program should now open with the enquiry ready to send.',
-    msgFail: 'Something went wrong and the enquiry was not sent. Please try again, or e-mail hei@motionairy.no.',
-    msgPreview: 'Preview: the form is not connected to an inbox yet, so the enquiry was not sent.',
+    msgMail: 'Your e-mail program should now open with the booking ready to send.',
+    msgFail: 'Something went wrong and the booking was not sent. Please try again, or write to',
     msgSending: 'Sending\u2026',
     title: 'Motionairy \u2013 3D animated films for companies',
     desc: 'Motionairy makes tailor-made 3D animated explainer films and commercials for companies, with characters and a look shaped to your brand.'
@@ -77,10 +79,9 @@
     tlPause: 'Sett klippet p\u00e5 pause', tlPlay: 'Spill av klippet',
     menuOpen: '\u00c5pne menyen', menuClose: 'Lukk menyen',
     pfPlay: 'Spill av filmen',
-    msgSent: 'Takk. Foresp\u00f8rselen er sendt.',
-    msgMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med foresp\u00f8rselen klar til sending.',
-    msgFail: 'Noe gikk galt, og foresp\u00f8rselen ble ikke sendt. Pr\u00f8v igjen, eller send e-post til hei@motionairy.no.',
-    msgPreview: 'Forh\u00e5ndsvisning: skjemaet er ikke koblet til en innboks enn\u00e5, s\u00e5 foresp\u00f8rselen ble ikke sendt.',
+    msgMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med bestillingen klar til sending.',
+    msgFail: 'Noe gikk galt, og bestillingen ble ikke sendt. Pr\u00f8v igjen, eller skriv til',
+    vat: 'eks. mva.',
     msgSending: 'Sender\u2026',
     title: doc.title,
     desc: ($('meta[name="description"]') || {}).content || ''
@@ -105,7 +106,7 @@
     $$('.lang__b').forEach(function (b) { var on = b.dataset.lang === lang; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     doc.title = t('title');
     var md = $('meta[name="description"]'); if (md) md.content = t('desc');
-    syncPlayLabel(); syncFilms(); syncMenuLabel();
+    syncPlayLabel(); syncFilms(); syncMenuLabel(); syncPrices();
     if (lastMsgKey) showMsg(lastMsgKey);
   }
   $$('.lang__b').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
@@ -336,44 +337,93 @@
     pick(0);
   }
 
-  /* ---------- enquiry form ---------- */
-  var form = $('#form'), msg = $('#formMsg');
-  /* price cards: "Velg denne" pre-selects that package in the form */
-  var packs = ['Reklamefilm', 'Forklaringsfilm', 'Kampanjepakke'];
+  /* ---------- booking form ---------- */
+  var form = $('#form'), msg = $('#formMsg'), done = $('#formDone'), sendBtn = $('#formSend');
+  /* where the visitor arrived, kept in memory only (no cookies, no storage) */
+  var ARRIVAL = { url: window.location.href, referrer: doc.referrer || '' };
+
+  /* prices: the number is read once from each price card, then shown in the visitor's language on the card and in the form */
+  var PRICE = {};
+  $$('.pri__card [data-price]').forEach(function (el) { PRICE[el.dataset.price] = parseInt(el.textContent.replace(/\D/g, ''), 10); });
+  function fmtPrice(n) {
+    if (!n) return '';
+    var g = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '\u00a0');
+    return lang === 'en' ? 'NOK\u00a0' + g : g + '\u00a0kr';
+  }
+  function syncPrices() {
+    $$('[data-price]').forEach(function (el) { el.textContent = fmtPrice(PRICE[el.dataset.price]); });
+    syncSum();
+  }
+  function picked() { var c = form && $('input[name="package"]:checked', form); return c ? c.value : ''; }
+  function packName(v) { var c = form && $('input[name="package"][value="' + v + '"]', form); return c ? $('.pk__name', c.parentNode).textContent : v; }
+  function syncSum() { var s = $('#doneSum'), v = s && s.dataset.pack; if (v) s.textContent = packName(v) + ' \u00b7 ' + fmtPrice(PRICE[v]) + ' ' + t('vat'); }
+
+  /* price cards: "Bestill" opens the form with that package selected */
   $$('[data-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (!form) return;
-      $$('input[name="need"]', form).forEach(function (c) { if (packs.indexOf(c.value) > -1) c.checked = c.value === b.dataset.pick; });
+      var c = $('input[name="package"][value="' + b.dataset.pick + '"]', form);
+      if (c) { c.checked = true; checkPack(); }
     });
   });
-  function showMsg(key) { lastMsgKey = key; msg.hidden = false; msg.textContent = t(key); }
+  function showMsg(key) {
+    lastMsgKey = key; msg.hidden = false; msg.textContent = t(key);
+    if (key === 'msgFail' && CONFIG.contactEmail) {
+      var a = doc.createElement('a'); a.href = 'mailto:' + CONFIG.contactEmail; a.textContent = CONFIG.contactEmail;
+      msg.appendChild(doc.createTextNode(' ')); msg.appendChild(a); msg.appendChild(doc.createTextNode('.'));
+    }
+  }
+  function checkPack() { var ok = !!picked(), f = $('#f-pack'); if (f) f.classList.toggle('is-bad', !ok); return ok; }
   if (form) {
-    var check = function (inp) { var ok = inp.checkValidity(); inp.closest('.fld').classList.toggle('is-bad', !ok); inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; };
-    $$('input[required]', form).forEach(function (inp) { inp.addEventListener('input', function () { if (inp.closest('.fld').classList.contains('is-bad')) check(inp); }); });
+    var req = $$('input[required]:not([type="radio"]), textarea[required]', form);
+    var check = function (inp) { var ok = inp.checkValidity() && inp.value.trim() !== ''; inp.closest('.fld').classList.toggle('is-bad', !ok); inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; };
+    req.forEach(function (inp) { inp.addEventListener('input', function () { if (inp.closest('.fld').classList.contains('is-bad')) check(inp); }); });
+    $$('input[name="package"]', form).forEach(function (c) { c.addEventListener('change', checkPack); });
+    var busy = false;
+    var setBusy = function (on) { busy = on; if (sendBtn) { sendBtn.disabled = on; sendBtn.setAttribute('aria-busy', on ? 'true' : 'false'); } };
+    var showDone = function (pack) {
+      var s = $('#doneSum'); if (s) { s.dataset.pack = pack; syncSum(); }
+      lastMsgKey = null; form.hidden = true; done.hidden = false;
+      try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
+      var top = done.getBoundingClientRect().top;
+      if (top < 80 || top > window.innerHeight - 160) done.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    };
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var bad = $$('input[required]', form).filter(function (inp) { return !check(inp); });
+      if (busy) return;
+      var okPack = checkPack();
+      var bad = req.filter(function (inp) { return !check(inp); });
+      if (!okPack) { $('input[name="package"]', form).focus(); return; }
       if (bad.length) { bad[0].focus(); return; }
       var fd = new FormData(form);
       if (fd.get('website')) return;
-      var data = { name: fd.get('name'), company: fd.get('company'), email: fd.get('email'), need: fd.getAll('need').join(', '), message: fd.get('message'), language: lang };
+      var pack = picked(), val = function (k) { return String(fd.get(k) || '').trim(); };
+      var data = {
+        subject: 'Bestilling: ' + pack + ' \u2013 ' + val('company'),
+        from_name: 'motionairy.no',
+        package: pack,
+        price: String(PRICE[pack] || '') + ' kr eks. mva.',
+        name: val('name'), company: val('company'), email: val('email'), phone: val('phone'),
+        about: val('about'), deadline: val('deadline'), language: lang,
+        landing_page: ARRIVAL.url, referrer: ARRIVAL.referrer
+      };
       if (CONFIG.formEndpoint) {
-        showMsg('msgSending');
-        var payload = { access_key: CONFIG.accessKey, subject: 'Motionairy: ' + (data.company || data.name), from_name: 'Motionairy.no' };
-        Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
-        fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
-          .then(function () { form.reset(); showMsg('msgSent'); })
-          .catch(function () { showMsg('msgFail'); });
+        if (CONFIG.formKey) data.access_key = CONFIG.formKey;
+        setBusy(true); showMsg('msgSending');
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+        fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(r.status); }); })
+          .then(function () { clearTimeout(timer); setBusy(false); form.reset(); msg.hidden = true; showDone(pack); })
+          .catch(function () { clearTimeout(timer); setBusy(false); showMsg('msgFail'); });
       } else if (CONFIG.contactEmail) {
-        var body = [data.name, data.company, data.email, '', data.need, '', data.message].join('\n');
-        window.location.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent('Motionairy: ' + data.company) + '&body=' + encodeURIComponent(body);
+        var body = [data.package + ' (' + data.price + ')', '', data.name, data.company, data.email, data.phone, '', data.about, '', data.deadline].join('\n');
+        window.location.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
         showMsg('msgMail');
-      } else {
-        showMsg('msgPreview');
       }
     });
   }
+  syncPrices();
 
   /* ---------- start ---------- */
   var nav = (navigator.language || 'nb').toLowerCase();

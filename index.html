@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./style.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -34,14 +34,14 @@
       <a href="#services" data-i18n="navServices">Tjenester</a>
       <a href="#formats" data-i18n="navFormats">Formater</a>
       <a href="#process" data-i18n="navProcess">Prosess</a>
-      <a href="#contact" data-i18n="navContact">Kontakt</a>
+      <a href="#contact" data-i18n="navContact">Bestill</a>
     </nav>
     <div class="hdr__right">
       <div class="lang" role="group" aria-label="Språk" data-i18n-aria="langLabel">
         <button type="button" class="lang__b is-on" data-lang="no" aria-pressed="true">NO</button>
         <button type="button" class="lang__b" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn--navy btn--sm hdr__cta" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Start et prosjekt</span></a>
+      <a class="btn btn--navy btn--sm hdr__cta" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Bestill film</span></a>
       <button type="button" class="hdr__menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Åpne menyen" data-i18n-aria="menuOpen">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg>
       </button>
@@ -63,7 +63,7 @@
       <h1 data-i18n="heroTitle">3D-animerte filmer som løfter budskapet.</h1>
       <p class="lede" data-i18n="heroLede">Motionairy lager skreddersydde 3D-animerte forklaringsfilmer og reklamefilmer for bedrifter, med figurer og uttrykk tilpasset merkevaren deres.</p>
       <div class="hero__cta">
-        <a class="btn btn--signal" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Start et prosjekt</span></a>
+        <a class="btn btn--signal" href="#contact"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="ctaStart">Bestill film</span></a>
         <a class="btn btn--ghost" href="#films"><span data-i18n="ctaSee">Se filmene</span>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
       </div>
@@ -166,7 +166,7 @@
       <li class="pri__item rv" style="--d:0s">
         <article class="pri__card">
           <h3 data-i18n="typeAd">Reklamefilm</h3>
-          <p class="pri__price"><span data-i18n="pri1Price">14 500 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <p class="pri__price"><span data-price="Reklamefilm">14 500 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
           <ul class="pri__list">
             <li data-i18n="pri1a">Opptil 30 sekunder.</li>
             <li data-i18n="pri1b">Manus, figurer i deres uttrykk, musikk og tekst.</li>
@@ -174,14 +174,14 @@
             <li data-i18n="pri1d">To endringsrunder.</li>
             <li data-i18n="pri1e">Levert på 5 arbeidsdager.</li>
           </ul>
-          <a class="btn btn--ghost" href="#contact" data-pick="Reklamefilm" aria-label="Velg denne: Reklamefilm" data-i18n-aria="priPick1"><span data-i18n="priPick">Velg denne</span></a>
+          <a class="btn btn--ghost" href="#contact" data-pick="Reklamefilm" aria-label="Bestill: Reklamefilm" data-i18n-aria="priPick1"><span data-i18n="priPick">Bestill</span></a>
         </article>
       </li>
       <li class="pri__item rv" style="--d:.08s">
         <article class="pri__card pri__card--rec">
           <p class="pri__tag" data-i18n="priRec">Vi anbefaler</p>
           <h3 data-i18n="typeExplainer">Forklaringsfilm</h3>
-          <p class="pri__price"><span data-i18n="pri2Price">26 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <p class="pri__price"><span data-price="Forklaringsfilm">26 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
           <ul class="pri__list">
             <li data-i18n="pri2a">Opptil 60 sekunder.</li>
             <li data-i18n="pri2b">Manus og storyboard, norsk fortellerstemme, musikk og undertekster.</li>
@@ -189,19 +189,19 @@
             <li data-i18n="pri2d">To endringsrunder.</li>
             <li data-i18n="pri2e">Levert på 7 arbeidsdager.</li>
           </ul>
-          <a class="btn btn--signal" href="#contact" data-pick="Forklaringsfilm" aria-label="Velg denne: Forklaringsfilm" data-i18n-aria="priPick2"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="priPick">Velg denne</span></a>
+          <a class="btn btn--signal" href="#contact" data-pick="Forklaringsfilm" aria-label="Bestill: Forklaringsfilm" data-i18n-aria="priPick2"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="priPick">Bestill</span></a>
         </article>
       </li>
       <li class="pri__item rv" style="--d:.16s">
         <article class="pri__card">
           <h3 data-i18n="typeCampaign">Kampanjepakke</h3>
-          <p class="pri__price"><span data-i18n="pri3Price">46 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <p class="pri__price"><span data-price="Kampanjepakke">46 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
           <ul class="pri__list">
             <li data-i18n="pri3a">Film på opptil 90 sekunder, en reklameversjon på 30 sekunder og tre korte klipp.</li>
             <li data-i18n="pri3b">Alle fire formater.</li>
             <li data-i18n="pri3c">Levert på 10 arbeidsdager.</li>
           </ul>
-          <a class="btn btn--ghost" href="#contact" data-pick="Kampanjepakke" aria-label="Velg denne: Kampanjepakke" data-i18n-aria="priPick3"><span data-i18n="priPick">Velg denne</span></a>
+          <a class="btn btn--ghost" href="#contact" data-pick="Kampanjepakke" aria-label="Bestill: Kampanjepakke" data-i18n-aria="priPick3"><span data-i18n="priPick">Bestill</span></a>
         </article>
       </li>
     </ul>
@@ -328,40 +328,53 @@
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- BOOKING -->
 <section class="sec sec--sky" id="contact">
   <img class="ctc__cloud ctc__cloud--1" src="./assets/img/cloud_l.webp" alt="" width="1000" height="506" loading="lazy" decoding="async">
   <img class="ctc__cloud ctc__cloud--2" src="./assets/img/cloud_s.webp" alt="" width="520" height="336" loading="lazy" decoding="async">
   <div class="wrap ctc">
     <div class="ctc__copy rv">
-      <p class="label"><span class="label__n">06</span><span data-i18n="ctcLabel">Kontakt</span></p>
-      <h2 data-i18n="ctcTitle">Har dere et budskap som fortjener å bli sett?</h2>
-      <p class="sec__lede" data-i18n="ctcBody">Fortell kort hva dere trenger, så tar Motionairy kontakt for en uforpliktende prat.</p>
+      <p class="label"><span class="label__n">06</span><span data-i18n="ctcLabel">Bestill</span></p>
+      <h2 data-i18n="ctcTitle">Bestill filmen din</h2>
+      <p class="sec__lede" data-i18n="ctcBody">Velg pakke og fortell kort hva filmen skal si. Du får svar innen én arbeidsdag, og betaler ingenting før oppdraget er bekreftet.</p>
+      <p class="ctc__alt"><span data-i18n="ctcAlt">Har dere spørsmål først?</span> <a href="mailto:hei@motionairy.no">hei@motionairy.no</a></p>
       <img class="ctc__logo" src="./assets/img/logo3d.webp" alt="" width="1100" height="479" loading="lazy" decoding="async">
     </div>
 
-    <form class="form rv" id="form" novalidate>
+    <div class="ctc__panel rv">
+    <form class="form" id="form" novalidate>
+      <fieldset class="pks" id="f-pack">
+        <legend data-i18n="fPack">Pakke</legend>
+        <label class="pk"><input type="radio" name="package" value="Reklamefilm" required><span class="pk__box"><span class="pk__name" data-i18n="typeAd">Reklamefilm</span><span class="pk__price" data-price="Reklamefilm"></span></span></label>
+        <label class="pk"><input type="radio" name="package" value="Forklaringsfilm"><span class="pk__box"><span class="pk__name" data-i18n="typeExplainer">Forklaringsfilm</span><span class="pk__price" data-price="Forklaringsfilm"></span></span></label>
+        <label class="pk"><input type="radio" name="package" value="Kampanjepakke"><span class="pk__box"><span class="pk__name" data-i18n="typeCampaign">Kampanjepakke</span><span class="pk__price" data-price="Kampanjepakke"></span></span></label>
+        <p class="pks__vat" data-i18n="fVat">Prisene er eks. mva.</p>
+        <p class="fld__err" data-i18n="errPack">Velg en pakke.</p>
+      </fieldset>
       <div class="form__row">
         <div class="fld"><label for="f-name" data-i18n="fName">Navn</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
         <div class="fld"><label for="f-company" data-i18n="fCompany">Bedrift</label><input id="f-company" name="company" type="text" autocomplete="organization" required><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
       </div>
-      <div class="fld"><label for="f-email" data-i18n="fEmail">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="fld__err" data-i18n="errEmail">Skriv inn en gyldig e-postadresse.</p></div>
-      <fieldset class="chips">
-        <legend data-i18n="fNeed">Hva trenger dere?</legend>
-        <label class="chip"><input type="checkbox" name="need" value="Reklamefilm"><span data-i18n="typeAd">Reklamefilm</span></label>
-        <label class="chip"><input type="checkbox" name="need" value="Forklaringsfilm"><span data-i18n="typeExplainer">Forklaringsfilm</span></label>
-        <label class="chip"><input type="checkbox" name="need" value="Kampanjepakke"><span data-i18n="typeCampaign">Kampanjepakke</span></label>
-        <label class="chip"><input type="checkbox" name="need" value="Korte klipp"><span data-i18n="needClips">Korte klipp</span></label>
-        <label class="chip"><input type="checkbox" name="need" value="Usikker"><span data-i18n="needUnsure">Usikker ennå</span></label>
-      </fieldset>
-      <div class="fld"><label for="f-msg"><span data-i18n="fMsg">Om prosjektet</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+      <div class="form__row">
+        <div class="fld"><label for="f-email" data-i18n="fEmail">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="fld__err" data-i18n="errEmail">Skriv inn en gyldig e-postadresse.</p></div>
+        <div class="fld"><label for="f-phone"><span data-i18n="fPhone">Telefon</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="fld"><label for="f-about" data-i18n="fAbout">Hva skal filmen handle om?</label><textarea id="f-about" name="about" rows="3" required></textarea><p class="fld__err" data-i18n="errReq">Fyll ut dette feltet.</p></div>
+      <div class="fld"><label for="f-when"><span data-i18n="fWhen">Når trenger dere filmen?</span> <span class="fld__opt" data-i18n="fOpt">(valgfritt)</span></label><input id="f-when" name="deadline" type="text" autocomplete="off"></div>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
-        <button class="btn btn--signal" type="submit"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="fSend">Send forespørsel</span></button>
-        <p class="form__note" data-i18n="fNote">Opplysningene brukes kun til å svare på henvendelsen.</p>
+        <button class="btn btn--signal" type="submit" id="formSend"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="fSend">Send bestilling</span></button>
+        <p class="form__note" data-i18n="fNote">Opplysningene brukes kun til å behandle bestillingen.</p>
       </div>
       <p class="form__msg" id="formMsg" role="status" aria-live="polite" hidden></p>
     </form>
+    <div class="form form--done" id="formDone" role="status" tabindex="-1" hidden>
+      <span class="done__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <h3 data-i18n="doneTitle">Takk, bestillingen er mottatt.</h3>
+      <p data-i18n="doneBody">Vi svarer innen én arbeidsdag.</p>
+      <p class="done__sum" id="doneSum"></p>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -379,7 +392,7 @@
       <a href="#services" data-i18n="navServices">Tjenester</a>
       <a href="#formats" data-i18n="navFormats">Formater</a>
       <a href="#process" data-i18n="navProcess">Prosess</a>
-      <a href="#contact" data-i18n="navContact">Kontakt</a>
+      <a href="#contact" data-i18n="navContact">Bestill</a>
     </nav>
     <p class="ftr__copy">© 2026 Motionairy</p>
   </div>
