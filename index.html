@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=6">
+<link rel="stylesheet" href="./style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -161,12 +161,13 @@
     <div class="sec__head rv">
       <p class="label"><span class="label__n">02</span><span data-i18n="priLabel">Priser</span></p>
       <h2 data-i18n="priTitle">Fast pris. Ferdig film på dager, ikke uker.</h2>
+      <p class="pri__launch"><span class="pri__launch-dot" aria-hidden="true"></span><span data-i18n="priLaunch">Lanseringspris for de ti første bestillingene og forespørslene.</span></p>
     </div>
     <ul class="pri">
       <li class="pri__item rv" style="--d:0s">
         <article class="pri__card">
           <h3 data-i18n="typeAd">Reklamefilm</h3>
-          <p class="pri__price"><span data-price="Reklamefilm">14 500 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <p class="pri__price"><span data-price="Reklamefilm">6 900 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
           <ul class="pri__list">
             <li data-i18n="pri1a">Opptil 30 sekunder.</li>
             <li data-i18n="pri1b">Manus, figurer i deres uttrykk, musikk og tekst.</li>
@@ -181,7 +182,7 @@
         <article class="pri__card pri__card--rec">
           <p class="pri__tag" data-i18n="priRec">Vi anbefaler</p>
           <h3 data-i18n="typeExplainer">Forklaringsfilm</h3>
-          <p class="pri__price"><span data-price="Forklaringsfilm">26 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <p class="pri__price"><span data-price="Forklaringsfilm">12 900 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
           <ul class="pri__list">
             <li data-i18n="pri2a">Opptil 60 sekunder.</li>
             <li data-i18n="pri2b">Manus og storyboard, norsk fortellerstemme, musikk og undertekster.</li>
@@ -195,7 +196,7 @@
       <li class="pri__item rv" style="--d:.16s">
         <article class="pri__card">
           <h3 data-i18n="typeCampaign">Kampanjepakke</h3>
-          <p class="pri__price"><span data-price="Kampanjepakke">46 800 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
+          <p class="pri__price"><span data-price="Kampanjepakke">22 900 kr</span> <small data-i18n="priVat">eks. mva.</small></p>
           <ul class="pri__list">
             <li data-i18n="pri3a">Film på opptil 90 sekunder, en reklameversjon på 30 sekunder og tre korte klipp.</li>
             <li data-i18n="pri3b">Alle fire formater.</li>
@@ -352,7 +353,7 @@
         <label class="pk"><input type="radio" name="package" value="Reklamefilm" required><span class="pk__box"><span class="pk__name" data-i18n="typeAd">Reklamefilm</span><span class="pk__price" data-price="Reklamefilm"></span></span></label>
         <label class="pk"><input type="radio" name="package" value="Forklaringsfilm"><span class="pk__box"><span class="pk__name" data-i18n="typeExplainer">Forklaringsfilm</span><span class="pk__price" data-price="Forklaringsfilm"></span></span></label>
         <label class="pk"><input type="radio" name="package" value="Kampanjepakke"><span class="pk__box"><span class="pk__name" data-i18n="typeCampaign">Kampanjepakke</span><span class="pk__price" data-price="Kampanjepakke"></span></span></label>
-        <p class="pks__vat" data-i18n="fVat">Prisene er eks. mva.</p>
+        <p class="pks__vat" data-i18n="fVat">Lanseringspris. Prisene er eks. mva.</p>
         <p class="fld__err" data-i18n="errPack">Velg en pakke.</p>
       </fieldset>
       <div class="form__row">
@@ -429,6 +430,6 @@
   </div>
 </dialog>
 
-<script src="./app.js?v=6" defer></script>
+<script src="./app.js?v=7" defer></script>
 </body>
 </html>
