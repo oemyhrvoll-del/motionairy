@@ -188,7 +188,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pri__note a{color:var(--navy);font-weight:600;text-underline-offset:3px}
 
 /* films */
-.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.pf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px}
+.pf__card{grid-column:span 2}
+.pf__card:nth-child(-n+2){grid-column:span 3}
+.pf__card:nth-child(n+3) .pf__meta h3{font-size:1.125rem}
 .pf__media{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:24px;overflow:hidden;background:var(--navy);box-shadow:0 34px 50px -36px rgba(13,27,62,.6);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .pf__media:hover{transform:translateY(-4px);box-shadow:0 44px 60px -36px rgba(13,27,62,.6)}
 .pf__media:focus-visible{border-radius:24px}
@@ -454,8 +457,15 @@ html.js .rv.is-in{opacity:1}
   .prc__head{left:50%;top:calc(var(--p,1)*100%)}
   .prc__steps{grid-template-columns:1fr;gap:36px}
 }
+@media (max-width:1000px){
+  .pf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf__card,.pf__card:nth-child(-n+2){grid-column:auto}
+  .pf__card:first-child{grid-column:1/-1}
+  .pf__card:nth-child(n+3) .pf__meta h3{font-size:1.3125rem}
+}
 @media (max-width:760px){
   .pf{grid-template-columns:1fr;gap:32px}
+  .pf__card:first-child{grid-column:auto}
 }
 @media (max-width:680px){
   .wrap{width:min(1200px,100% - 40px)}
