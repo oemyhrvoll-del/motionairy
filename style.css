@@ -364,7 +364,12 @@ html.js .prc__step.is-on{opacity:1}
 .ftr__nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-inline:-6px}
 .ftr__nav a{font-size:.9375rem;font-weight:500;text-decoration:none;padding:12px 6px;min-width:44px;text-align:center}
 .ftr__nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.ftr__copy{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(222,241,254,.14);font-size:.875rem;color:rgba(222,241,254,.74)}
+.ftr__legal{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:end;padding-top:24px;border-top:1px solid rgba(222,241,254,.14);font-size:.875rem;line-height:1.5;color:rgba(222,241,254,.74)}
+.ftr__org{grid-column:1;font-size:.9375rem;font-weight:600;color:#fff}
+.ftr__meta{grid-column:1}
+.ftr__meta a{color:inherit;text-underline-offset:3px}
+.ftr__meta a:hover{color:#fff}
+.ftr__copy{grid-column:2;grid-row:1/span 2;white-space:nowrap}
 
 /* reveal */
 html.js .rv{opacity:0;transition:opacity .9s var(--ease) var(--d,0s)}
@@ -420,6 +425,8 @@ html.js .rv.is-in{opacity:1}
   .tl{padding:8px 12px 14px}
   .tl__hint{display:none}
   .ftr__in{grid-template-columns:1fr}
+  .ftr__legal{grid-template-columns:1fr}
+  .ftr__copy{grid-column:1;grid-row:auto;margin-top:10px}
   .hero__cta .btn{flex:1 1 auto}
   .pf__media{border-radius:20px}
   .pf__play{width:52px;height:52px;left:12px;top:12px}
