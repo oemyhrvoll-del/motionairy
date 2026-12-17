@@ -354,6 +354,8 @@ html.js .prc__step.is-on{opacity:1}
 .done__sum:empty{display:none}
 .form__foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .form__note{font-size:.875rem;color:var(--ink2);flex:1 1 200px}
+.form__note a{color:inherit;font-weight:500;text-underline-offset:3px;white-space:nowrap}
+.form__note a:hover{color:var(--navy)}
 .form__msg{padding:14px 16px;border-radius:14px;background:var(--mist);font-size:1rem;font-weight:500}
 
 /* footer */
@@ -370,6 +372,25 @@ html.js .prc__step.is-on{opacity:1}
 .ftr__meta a{color:inherit;text-underline-offset:3px}
 .ftr__meta a:hover{color:#fff}
 .ftr__copy{grid-column:2;grid-row:1/span 2;white-space:nowrap}
+
+/* legal page */
+[data-l][hidden]{display:none!important}
+.hdr--plain .hdr__right{margin-left:auto}
+.legal{background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--mist) 100%);padding:calc(var(--hdr) + clamp(28px,5vw,64px)) 0 clamp(72px,9vw,120px)}
+.legal__in{max-width:720px}
+.legal__back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9375rem;font-weight:500;color:var(--ink2);text-decoration:none}
+.legal__back:hover{color:var(--navy)}
+.legal__back .ico{transition:transform .4s var(--ease)}
+.legal__back:hover .ico{transform:translateX(-3px)}
+.legal h1{font-weight:600;font-size:clamp(2.25rem,1.2rem + 3.2vw,3.5rem);line-height:1.05;letter-spacing:-.026em;margin-top:16px}
+.legal__lede{margin-top:20px;font-size:1.1875rem;color:var(--ink2);max-width:50ch}
+.legal h2{font-weight:600;font-size:1.3125rem;line-height:1.25;letter-spacing:-.01em;margin-top:44px}
+.legal p,.legal ul{margin-top:12px;max-width:64ch}
+.legal ul{padding-left:1.2em;margin-bottom:0}
+.legal li+li{margin-top:8px}
+.legal p a,.legal li a{color:var(--signal-hi);text-underline-offset:3px}
+.legal p a:hover,.legal li a:hover{color:var(--navy)}
+.legal .legal__date{margin-top:48px;padding-top:20px;border-top:1px solid rgba(13,27,62,.14);font-size:.9375rem;color:var(--ink2);max-width:none}
 
 /* reveal */
 html.js .rv{opacity:0;transition:opacity .9s var(--ease) var(--d,0s)}

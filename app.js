@@ -79,7 +79,7 @@
     doneTitle: 'Thank you, your booking has been received.', doneBody: 'We will reply within one working day.',
     vat: 'ex. VAT',
     ftrLine: '3D animated explainer films and commercials for companies.',
-    ftrPart: 'Motionairy is part of Student AS', ftrOrg: 'Org. no.',
+    ftrPart: 'Motionairy is part of Student AS', ftrOrg: 'Org. no.', privacy: 'Privacy',
     msgMail: 'Your e-mail program should now open with the booking ready to send.',
     msgFail: 'Something went wrong and the booking was not sent. Please try again, or write to',
     msgSending: 'Sending\u2026',
