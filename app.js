@@ -2,10 +2,11 @@
 (function () {
   'use strict';
 
-  /* Where enquiries go. Set ONE of these before launch.
-     formEndpoint: a form service URL that accepts a JSON POST (for example Formspree).
-     contactEmail: an address; the form then opens the visitor's e-mail program instead. */
-  var CONFIG = { formEndpoint: '', contactEmail: 'hei@motionairy.no' };
+  /* Where enquiries go.
+     formEndpoint + accessKey: Web3Forms delivers each enquiry to hei@motionairy.no.
+       The access key is public by design and safe to keep in client-side code.
+     contactEmail: shown to the visitor if sending fails; also the fallback if formEndpoint is empty. */
+  var CONFIG = { formEndpoint: 'https://api.web3forms.com/submit', accessKey: '6a4a4f6c-94c3-4486-adc1-3b3d1d72c241', contactEmail: 'hei@motionairy.no' };
 
   var doc = document, root = doc.documentElement;
   var $ = function (s, c) { return (c || doc).querySelector(s); };
@@ -66,7 +67,7 @@
     ftrLine: '3D animated explainer films and commercials for companies.',
     msgSent: 'Thank you. Your enquiry has been sent.',
     msgMail: 'Your e-mail program should now open with the enquiry ready to send.',
-    msgFail: 'Something went wrong and the enquiry was not sent. Please try again.',
+    msgFail: 'Something went wrong and the enquiry was not sent. Please try again, or e-mail hei@motionairy.no.',
     msgPreview: 'Preview: the form is not connected to an inbox yet, so the enquiry was not sent.',
     msgSending: 'Sending\u2026',
     title: 'Motionairy \u2013 3D animated films for companies',
@@ -78,7 +79,7 @@
     pfPlay: 'Spill av filmen',
     msgSent: 'Takk. Foresp\u00f8rselen er sendt.',
     msgMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med foresp\u00f8rselen klar til sending.',
-    msgFail: 'Noe gikk galt, og foresp\u00f8rselen ble ikke sendt. Pr\u00f8v igjen.',
+    msgFail: 'Noe gikk galt, og foresp\u00f8rselen ble ikke sendt. Pr\u00f8v igjen, eller send e-post til hei@motionairy.no.',
     msgPreview: 'Forh\u00e5ndsvisning: skjemaet er ikke koblet til en innboks enn\u00e5, s\u00e5 foresp\u00f8rselen ble ikke sendt.',
     msgSending: 'Sender\u2026',
     title: doc.title,
@@ -358,8 +359,11 @@
       var data = { name: fd.get('name'), company: fd.get('company'), email: fd.get('email'), need: fd.getAll('need').join(', '), message: fd.get('message'), language: lang };
       if (CONFIG.formEndpoint) {
         showMsg('msgSending');
-        fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); showMsg('msgSent'); })
+        var payload = { access_key: CONFIG.accessKey, subject: 'Motionairy: ' + (data.company || data.name), from_name: 'Motionairy.no' };
+        Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+        fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
+          .then(function () { form.reset(); showMsg('msgSent'); })
           .catch(function () { showMsg('msgFail'); });
       } else if (CONFIG.contactEmail) {
         var body = [data.name, data.company, data.email, '', data.need, '', data.message].join('\n');
