@@ -34,7 +34,7 @@
     typeCampaign: 'Campaign package',
     fmtShots: 'Stills from the film about the Christmas quiz at Festiviteten, shown in the selected format',
     priLabel: 'Prices', priTitle: 'Fixed price. Finished film in days, not weeks.',
-    priRec: 'We recommend', priVat: 'ex. VAT', priPick: 'Book',
+    priVat: 'ex. VAT', priPick: 'Book',
     priPick1: 'Book: Commercial', priPick2: 'Book: Explainer film', priPick3: 'Book: Campaign package',
     pri1a: 'Up to 30 seconds.', pri1b: 'Script, characters in your style, music and text.', pri1c: 'One format.', pri1d: 'Two rounds of changes.', pri1e: 'Delivered in 5 working days.',
     pri2a: 'Up to 60 seconds.', pri2b: 'Script and storyboard, Norwegian voice-over, music and subtitles.', pri2c: 'Two formats.', pri2d: 'Two rounds of changes.', pri2e: 'Delivered in 7 working days.',
