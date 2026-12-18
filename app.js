@@ -33,7 +33,7 @@
     typeExplainer: 'Explainer film', typeAd: 'Commercial',
     typeCampaign: 'Campaign package', typeSub: 'Subscription', perMo: '/ mo.', perMonth: 'per month',
     subKicker: 'Subscription', subTitle: 'A new commercial every month.', subPer: 'per month ex. VAT',
-    sub1: 'One Commercial a month: up to 30 seconds, one format.', sub2: 'Three rounds of changes on that month\u2019s film.', sub3: 'Minimum two months.',
+    sub1: 'One Commercial a month: up to 30 seconds, one format.', sub2: 'Three rounds of changes on that month\u2019s film.', sub3: 'Minimum two months.', sub4: 'Invoiced monthly in advance.',
     subNote: 'Unused changes and films do not carry over to the next month.', subGo: 'Start subscription',
     subSave: 'You save {x} per film compared with the single-film price.',
     fmtShots: 'Stills from the film about the Christmas quiz at Festiviteten, shown in the selected format',
