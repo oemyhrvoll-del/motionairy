@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=12">
+<link rel="stylesheet" href="./style.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -220,6 +220,21 @@
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="priT2">To endringsrunder er inkludert.</span></li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="priT3">Leveringsdato avtales skriftlig.</span></li>
     </ul>
+    <article class="sub rv" id="abonnement">
+      <div class="sub__head">
+        <p class="sub__kicker" data-i18n="subKicker">Abonnement</p>
+        <h3 data-i18n="subTitle">Ny reklamefilm hver måned.</h3>
+        <p class="sub__price"><span data-price="Abonnement">9 990 kr</span> <small data-i18n="subPer">per måned eks. mva.</small></p>
+        <p class="sub__save" id="subSave" hidden></p>
+      </div>
+      <ul class="sub__list">
+        <li data-i18n="sub1">Én Reklamefilm i måneden: opptil 30 sekunder, ett format.</li>
+        <li data-i18n="sub2">Tre endringsrunder på månedens film.</li>
+        <li data-i18n="sub3">Minst to måneder.</li>
+      </ul>
+      <a class="btn btn--navy" href="#contact" data-pick="Abonnement"><span class="btn__dot" aria-hidden="true"></span><span data-i18n="subGo">Start abonnement</span></a>
+      <p class="sub__note" data-i18n="subNote">Ubrukte endringer og filmer overføres ikke til neste måned.</p>
+    </article>
     <details class="acc pri__add rv">
       <summary><span class="acc__q"><span data-i18n="addTitle">Tillegg</span><small data-i18n="addHint">Ekstra lengde, flere formater, språk og ekspress</small></span><svg class="ico acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="acc__a">
@@ -414,7 +429,8 @@
         <label class="pk"><input type="radio" name="package" value="Reklamefilm" required><span class="pk__box"><span class="pk__name" data-i18n="typeAd">Reklamefilm</span><span class="pk__price" data-price="Reklamefilm"></span></span></label>
         <label class="pk"><input type="radio" name="package" value="Forklaringsfilm"><span class="pk__box"><span class="pk__name" data-i18n="typeExplainer">Forklaringsfilm</span><span class="pk__price" data-price="Forklaringsfilm"></span></span></label>
         <label class="pk"><input type="radio" name="package" value="Kampanjepakke"><span class="pk__box"><span class="pk__name" data-i18n="typeCampaign">Kampanjepakke</span><span class="pk__price" data-price="Kampanjepakke"></span></span></label>
-        <p class="pks__vat" data-i18n="fVat">Lanseringspris. Prisene er eks. mva.</p>
+        <label class="pk"><input type="radio" name="package" value="Abonnement"><span class="pk__box"><span class="pk__name" data-i18n="typeSub">Abonnement</span><span class="pk__price"><span data-price="Abonnement"></span> <span data-i18n="perMo">/ md.</span></span></span></label>
+        <p class="pks__vat" data-i18n="fVat">Lanseringspris på filmpakkene. Prisene er eks. mva.</p>
         <p class="fld__err" data-i18n="errPack">Velg en pakke.</p>
       </fieldset>
       <div class="form__row">
@@ -495,6 +511,6 @@
   </div>
 </dialog>
 
-<script src="./app.js?v=12" defer></script>
+<script src="./app.js?v=13" defer></script>
 </body>
 </html>

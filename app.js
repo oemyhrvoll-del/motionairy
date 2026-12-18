@@ -31,7 +31,11 @@
     pfBody: 'A selection of explainer films and commercials. Select a film to watch it with sound. The films are in Norwegian.',
     pfPlay: 'Play the film', lbClose: 'Close the film',
     typeExplainer: 'Explainer film', typeAd: 'Commercial',
-    typeCampaign: 'Campaign package',
+    typeCampaign: 'Campaign package', typeSub: 'Subscription', perMo: '/ mo.', perMonth: 'per month',
+    subKicker: 'Subscription', subTitle: 'A new commercial every month.', subPer: 'per month ex. VAT',
+    sub1: 'One Commercial a month: up to 30 seconds, one format.', sub2: 'Three rounds of changes on that month\u2019s film.', sub3: 'Minimum two months.',
+    subNote: 'Unused changes and films do not carry over to the next month.', subGo: 'Start subscription',
+    subSave: 'You save {x} per film compared with the single-film price.',
     fmtShots: 'Stills from the film about the Christmas quiz at Festiviteten, shown in the selected format',
     priLabel: 'Prices', priTitle: 'Fixed price. Finished film in days, not weeks.',
     priVat: 'ex. VAT', priPick: 'Book',
@@ -70,7 +74,7 @@
     askFail: 'Something went wrong and the enquiry was not sent. Please try again, or write to',
     priLaunch: 'Launch price for the first ten bookings and enquiries.',
     priAsk: 'Need something else?', priAskGo: 'Ask for a quote',
-    fPack: 'Package', fVat: 'Launch price. Prices are ex. VAT.', errPack: 'Please choose a package.',
+    fPack: 'Package', fVat: 'Launch price on the film packages. Prices are ex. VAT.', errPack: 'Please choose a package.',
     fName: 'Name', fCompany: 'Company', fEmail: 'E-mail', fPhone: 'Phone',
     fAbout: 'What should the film be about?', fWhen: 'When do you need the film?',
     fOpt: '(optional)', fSend: 'Send booking',
@@ -94,7 +98,8 @@
     smpMsg: 'Vi \u00f8nsker en gratis pr\u00f8vescene.\nBedrift og nettside: \nProdukt eller tjeneste: ',
     msgMail: 'E-postprogrammet ditt skal n\u00e5 \u00e5pne seg med bestillingen klar til sending.',
     msgFail: 'Noe gikk galt, og bestillingen ble ikke sendt. Pr\u00f8v igjen, eller skriv til',
-    vat: 'eks. mva.',
+    vat: 'eks. mva.', perMonth: 'per m\u00e5ned',
+    subSave: 'Dere sparer {x} per film mot enkeltprisen.',
     askTitle: 'Be om tilbud', askBody: 'Fortell kort hva dere trenger eller lurer p\u00e5. Du f\u00e5r svar innen \u00e9n arbeidsdag, helt uforpliktende.',
     askAlt: 'Klar til \u00e5 bestille?', askAltGo: 'G\u00e5 til bestilling',
     askDoneTitle: 'Takk, foresp\u00f8rselen er mottatt.',
@@ -372,7 +377,7 @@
 
   /* prices: the number is read once from each price card, then shown in the visitor's language on the card and in the form */
   var PRICE = {};
-  $$('.pri__card [data-price]').forEach(function (el) { PRICE[el.dataset.price] = parseInt(el.textContent.replace(/\D/g, ''), 10); });
+  $$('.pri__card [data-price], .sub__price [data-price]').forEach(function (el) { PRICE[el.dataset.price] = parseInt(el.textContent.replace(/\D/g, ''), 10); });
   function fmtPrice(n) {
     if (!n) return '';
     var g = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '\u00a0');
@@ -381,11 +386,14 @@
   function syncPrices() {
     $$('[data-price]').forEach(function (el) { el.textContent = fmtPrice(PRICE[el.dataset.price]); });
     $$('[data-amt]').forEach(function (el) { el.textContent = fmtPrice(parseInt(el.dataset.amt, 10)); });
+    /* the saving is shown only when a single Reklamefilm costs more than a month of subscription */
+    var sv = $('#subSave'), diff = (PRICE.Reklamefilm || 0) - (PRICE.Abonnement || 0);
+    if (sv) { sv.hidden = !(diff > 0); sv.textContent = diff > 0 ? t('subSave').replace('{x}', fmtPrice(diff)) : ''; }
     syncSum();
   }
   function picked() { var c = form && $('input[name="package"]:checked', form); return c ? c.value : ''; }
   function packName(v) { var c = form && $('input[name="package"][value="' + v + '"]', form); return c ? $('.pk__name', c.parentNode).textContent : v; }
-  function syncSum() { var s = $('#doneSum'), v = s && s.dataset.pack; if (s) s.textContent = v ? packName(v) + ' \u00b7 ' + fmtPrice(PRICE[v]) + ' ' + t('vat') : ''; }
+  function syncSum() { var s = $('#doneSum'), v = s && s.dataset.pack; if (s) s.textContent = v ? packName(v) + ' \u00b7 ' + fmtPrice(PRICE[v]) + ' ' + (v === 'Abonnement' ? t('perMonth') + ' ' : '') + t('vat') : ''; }
 
   /* status line under a form; re-rendered when the language changes */
   var lastMsgEl = null;
@@ -501,7 +509,7 @@
         var pack = picked();
         return {
           subject: 'Bestilling: ' + pack + ' \u2013 ' + val('company'), type: 'Bestilling',
-          package: pack, price: String(PRICE[pack] || '') + ' kr eks. mva.',
+          package: pack, price: String(PRICE[pack] || '') + (pack === 'Abonnement' ? ' kr per m\u00e5ned eks. mva.' : ' kr eks. mva.'),
           name: val('name'), company: val('company'), email: val('email'), phone: val('phone'),
           about: val('about'), deadline: val('deadline')
         };
