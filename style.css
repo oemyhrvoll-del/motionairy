@@ -147,7 +147,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pri__card :focus-visible{outline-color:#fff}
 .pri__launch{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 16px;border-radius:999px;background:var(--mist);color:var(--navy);font-size:.9375rem;font-weight:600;line-height:1.35}
 .pri__launch-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal)}
-.pri__terms{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:32px 0 0;padding:0;font-size:1rem;line-height:1.4;color:var(--navy)}
+.pri__terms{list-style:none;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px 20px;margin:32px 0 0;padding:0;font-size:1rem;line-height:1.4;color:var(--navy)}
 .pri__terms li{display:flex;align-items:flex-start;gap:10px}
 .pri__terms .ico{margin-top:2px;color:var(--signal);stroke-width:2.5}
 .acc{border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgba(13,27,62,.07)}
